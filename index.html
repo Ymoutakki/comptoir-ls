@@ -4,208 +4,233 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="L&S Boutique">
 <title>Le comptoir de la mariée</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --rose: #C4748A;
-  --rose-light: #F5E8EC;
-  --rose-pale: #FDF6F8;
-  --plum: #6B2D5E;
-  --plum-light: #F0E0EE;
-  --gold: #B8924A;
-  --gold-light: #FAF3E8;
-  --text: #2A1A24;
-  --text-muted: #8A7080;
-  --border: #E8D8DF;
-  --white: #FFFFFF;
-  --green: #3A7D5A;
-  --green-light: #E8F5EE;
-  --red: #C44040;
-  --red-light: #FDEAEA;
-  --orange: #C07030;
-  --orange-light: #FDF0E4;
+:root{
+  --rose:#C4748A;--rose-light:#F5E8EC;--rose-pale:#FDF6F8;
+  --plum:#6B2D5E;--plum-light:#F0E0EE;
+  --amber:#B06820;--amber-light:#FDF0E4;--amber-border:#E8A850;
+  --text:#2A1A24;--text-muted:#8A7080;
+  --border:#E8D8DF;--white:#FFFFFF;
+  --green:#3A7D5A;--green-light:#E8F5EE;
+  --red:#C44040;--red-light:#FDEAEA;
 }
-* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
-body { font-family:'DM Sans',sans-serif; background:var(--rose-pale); color:var(--text); min-height:100vh; }
-
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',sans-serif;background:var(--rose-pale);color:var(--text);min-height:100vh}
 /* HEADER */
-.header { background:var(--white); border-bottom:1px solid var(--border); padding:0 16px; position:sticky; top:0; z-index:100; }
-.header-inner { max-width:600px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:56px; }
-.logo { font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:600; color:var(--plum); letter-spacing:0.02em; line-height:1.2; }
-.logo span { display:block; font-size:11px; font-weight:400; color:var(--text-muted); letter-spacing:0.05em; text-transform:uppercase; }
-.header-badge { background:var(--rose-light); color:var(--rose); font-size:11px; font-weight:500; padding:4px 10px; border-radius:20px; }
-
-/* NAV TABS */
-.nav { background:var(--white); border-bottom:1px solid var(--border); position:sticky; top:56px; z-index:99; }
-.nav-inner { max-width:600px; margin:0 auto; display:flex; }
-.tab { flex:1; padding:12px 4px; font-size:13px; font-weight:500; color:var(--text-muted); text-align:center; cursor:pointer; border-bottom:2px solid transparent; transition:all .2s; user-select:none; }
-.tab.active { color:var(--plum); border-bottom-color:var(--plum); }
-
+.header{background:var(--white);border-bottom:1px solid var(--border);padding:0 16px;position:sticky;top:0;z-index:100}
+.header-inner{max-width:600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--plum);letter-spacing:.02em;line-height:1.2}
+.logo span{display:block;font-size:11px;font-weight:400;color:var(--text-muted);letter-spacing:.05em;text-transform:uppercase}
+.header-badge{background:var(--rose-light);color:var(--rose);font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px}
+/* NAV */
+.nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:56px;z-index:99}
+.nav-inner{max-width:600px;margin:0 auto;display:flex}
+.tab{flex:1;padding:12px 4px;font-size:13px;font-weight:500;color:var(--text-muted);text-align:center;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;user-select:none;position:relative}
+.tab.active{color:var(--plum);border-bottom-color:var(--plum)}
+.tab-dot{position:absolute;top:10px;right:calc(50% - 18px);width:7px;height:7px;background:var(--amber-border);border-radius:50%;display:none}
+.tab-dot.show{display:block}
 /* MAIN */
-.main { max-width:600px; margin:0 auto; padding:16px; }
-
-/* VIEW */
-.view { display:none; }
-.view.active { display:block; }
-
-/* DISPO CHECK */
-.date-card { background:var(--white); border-radius:16px; border:1px solid var(--border); padding:20px; margin-bottom:16px; }
-.date-card h2 { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--plum); margin-bottom:4px; }
-.date-card p { font-size:13px; color:var(--text-muted); margin-bottom:16px; }
-.date-input-wrap { display:flex; gap:8px; align-items:center; }
-.date-input-wrap input[type=date] { flex:1; border:1px solid var(--border); border-radius:10px; padding:10px 14px; font-size:15px; font-family:'DM Sans',sans-serif; color:var(--text); background:var(--white); outline:none; }
-.date-input-wrap input[type=date]:focus { border-color:var(--rose); }
-.btn-check { background:var(--plum); color:white; border:none; border-radius:10px; padding:10px 20px; font-size:14px; font-weight:500; cursor:pointer; white-space:nowrap; }
-.btn-check:active { opacity:.85; transform:scale(.98); }
-
-/* STATS ROW */
-.stats-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:16px; }
-.stat-card { background:var(--white); border-radius:12px; border:1px solid var(--border); padding:12px; text-align:center; }
-.stat-card .stat-num { font-size:24px; font-weight:500; line-height:1; margin-bottom:2px; }
-.stat-card .stat-label { font-size:11px; color:var(--text-muted); }
-.stat-dispo .stat-num { color:var(--green); }
-.stat-resa .stat-num { color:var(--red); }
-.stat-total .stat-num { color:var(--plum); }
-
+.main{max-width:600px;margin:0 auto;padding:16px}
+.view{display:none}.view.active{display:block}
+/* DATE CARD */
+.date-card{background:var(--white);border-radius:16px;border:1px solid var(--border);padding:20px;margin-bottom:16px}
+.date-card h2{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--plum);margin-bottom:4px}
+.date-card p{font-size:13px;color:var(--text-muted);margin-bottom:16px}
+.date-input-wrap{display:flex;gap:8px;align-items:center}
+.date-input-wrap input[type=date]{flex:1;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:15px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);outline:none}
+.date-input-wrap input[type=date]:focus{border-color:var(--rose)}
+.btn-check{background:var(--plum);color:white;border:none;border-radius:10px;padding:10px 20px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+/* STATS — cliquables */
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.stat-card{background:var(--white);border-radius:12px;border:2px solid transparent;padding:12px;text-align:center;cursor:pointer;transition:border-color .15s,transform .1s;user-select:none}
+.stat-card:active{transform:scale(.97)}
+.stat-card.active-filter{border-color:currentColor}
+.stat-num{font-size:24px;font-weight:500;line-height:1;margin-bottom:2px}
+.stat-label{font-size:11px;color:var(--text-muted)}
+.stat-dispo .stat-num{color:var(--green)}
+.stat-dispo.active-filter{border-color:var(--green)!important;background:var(--green-light)}
+.stat-resa .stat-num{color:var(--red)}
+.stat-resa.active-filter{border-color:var(--red)!important;background:var(--red-light)}
+.stat-hesit .stat-num{color:var(--amber)}
+.stat-hesit.active-filter{border-color:var(--amber-border)!important;background:var(--amber-light)}
+/* FILTERS */
+.filter-section{margin-bottom:8px}
+.filter-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:5px}
+.filter-bar{display:flex;gap:5px;flex-wrap:wrap}
+.filter-chip{font-size:12px;padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:var(--white);color:var(--text-muted);cursor:pointer;transition:all .15s;user-select:none}
+.filter-chip.active{background:var(--plum);color:white;border-color:var(--plum)}
+.taille-chip{padding:5px 9px;min-width:38px;text-align:center}
 /* RESULTS */
-.results-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-.results-header h3 { font-size:14px; font-weight:500; color:var(--text-muted); }
-.filter-bar { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
-.filter-chip { font-size:12px; padding:5px 12px; border-radius:20px; border:1px solid var(--border); background:var(--white); color:var(--text-muted); cursor:pointer; transition:all .15s; user-select:none; }
-.filter-chip.active { background:var(--plum); color:white; border-color:var(--plum); }
-
+.results-header{display:flex;align-items:center;justify-content:space-between;margin:12px 0 10px}
+.results-header h3{font-size:13px;font-weight:500;color:var(--text-muted)}
+.show-all-link{font-size:12px;color:var(--plum);cursor:pointer;text-decoration:underline}
 /* ITEM CARD */
-.item-card { background:var(--white); border-radius:12px; border:1px solid var(--border); padding:14px 16px; margin-bottom:8px; display:flex; align-items:center; gap:12px; }
-.item-card.unavailable { opacity:.6; }
-.item-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
-.dot-dispo { background:var(--green); }
-.dot-resa { background:var(--red); }
-.dot-low { background:var(--orange); }
-.item-info { flex:1; min-width:0; }
-.item-ref { font-size:14px; font-weight:500; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.item-cat { font-size:11px; color:var(--text-muted); margin-top:2px; }
-.item-status { text-align:right; flex-shrink:0; }
-.badge { font-size:11px; font-weight:500; padding:4px 10px; border-radius:20px; display:inline-block; }
-.badge-dispo { background:var(--green-light); color:var(--green); }
-.badge-resa { background:var(--red-light); color:var(--red); }
-.badge-low { background:var(--orange-light); color:var(--orange); }
-.item-qty { font-size:11px; color:var(--text-muted); margin-top:3px; }
-
+.item-card{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:14px 16px;margin-bottom:8px}
+.item-card.hesit-border{border-color:var(--amber-border);border-width:1.5px}
+.item-card-row{display:flex;align-items:center;gap:12px}
+.item-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.dot-dispo{background:var(--green)}
+.dot-resa{background:var(--red)}
+.dot-low{background:var(--amber-border)}
+.dot-hesit{background:var(--amber-border)}
+.item-info{flex:1;min-width:0}
+.item-ref{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-sub{font-size:11px;color:var(--text-muted);margin-top:2px;display:flex;gap:5px;align-items:center}
+.taille-pill{background:var(--plum-light);color:var(--plum);font-size:10px;font-weight:500;padding:1px 7px;border-radius:10px}
+.item-status{text-align:right;flex-shrink:0}
+.badge{font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px;display:inline-block;white-space:nowrap}
+.badge-dispo{background:var(--green-light);color:var(--green)}
+.badge-resa{background:var(--red-light);color:var(--red)}
+.badge-low{background:var(--amber-light);color:var(--amber)}
+.badge-hesit{background:var(--amber-light);color:var(--amber)}
+.item-qty{font-size:11px;color:var(--text-muted);margin-top:3px}
+.item-actions{display:flex;gap:5px;margin-top:8px;justify-content:flex-end;flex-wrap:wrap}
+.btn-sm{font-size:11px;padding:4px 10px;border-radius:6px;cursor:pointer;border:1px solid var(--border);background:var(--white);color:var(--text-muted);white-space:nowrap}
+.btn-sm.btn-hesit{border-color:var(--amber-border);color:var(--amber)}
+.btn-sm.btn-resa-q{border-color:var(--plum);color:var(--plum)}
+.btn-sm.btn-danger{border-color:var(--red);color:var(--red)}
 /* CATALOGUE */
-.search-wrap { position:relative; margin-bottom:12px; }
-.search-wrap input { width:100%; border:1px solid var(--border); border-radius:10px; padding:10px 14px 10px 38px; font-size:14px; font-family:'DM Sans',sans-serif; color:var(--text); background:var(--white); outline:none; }
-.search-wrap input:focus { border-color:var(--rose); }
-.search-icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:16px; pointer-events:none; }
-.cat-group { margin-bottom:20px; }
-.cat-title { font-size:12px; font-weight:500; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted); margin-bottom:8px; padding:0 2px; }
-
-/* GESTION (add/edit) */
-.form-card { background:var(--white); border-radius:16px; border:1px solid var(--border); padding:20px; margin-bottom:16px; }
-.form-card h2 { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--plum); margin-bottom:16px; }
-.form-group { margin-bottom:14px; }
-.form-group label { display:block; font-size:12px; font-weight:500; color:var(--text-muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:.05em; }
-.form-group input, .form-group select, .form-group textarea { width:100%; border:1px solid var(--border); border-radius:10px; padding:10px 14px; font-size:14px; font-family:'DM Sans',sans-serif; color:var(--text); background:var(--white); outline:none; }
-.form-group input:focus, .form-group select:focus { border-color:var(--rose); }
-.form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.btn-add { width:100%; background:var(--plum); color:white; border:none; border-radius:10px; padding:13px; font-size:14px; font-weight:500; cursor:pointer; margin-top:4px; }
-.btn-add:active { opacity:.85; }
-.btn-secondary { width:100%; background:var(--white); color:var(--plum); border:1px solid var(--plum); border-radius:10px; padding:11px; font-size:14px; font-weight:500; cursor:pointer; margin-top:8px; }
-
-/* RESA actions on item card */
-.btn-resa { font-size:11px; padding:4px 8px; border-radius:6px; border:1px solid var(--border); background:var(--white); color:var(--text-muted); cursor:pointer; margin-top:4px; }
-.btn-resa:active { background:var(--rose-light); }
-
+.search-wrap{position:relative;margin-bottom:12px}
+.search-wrap input{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 14px 10px 38px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);outline:none}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:15px;pointer-events:none}
+.cat-group{margin-bottom:20px}
+.cat-title{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:8px}
+/* FORM */
+.form-card{background:var(--white);border-radius:16px;border:1px solid var(--border);padding:20px;margin-bottom:16px}
+.form-card h2{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--plum);margin-bottom:16px}
+.form-card.hesit-card{border-color:var(--amber-border)}
+.form-card.hesit-card h2{color:var(--amber)}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:12px;font-weight:500;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.form-group input,.form-group select{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);outline:none}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-full{width:100%;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:500;cursor:pointer;margin-top:4px}
+.btn-plum{background:var(--plum);color:white}
+.btn-amber{background:var(--amber);color:white}
+.btn-full:active{opacity:.85}
+/* HÉSITATIONS */
+.hesit-group{border:1px solid var(--amber-border);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.hesit-group-header{background:var(--amber-light);padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+.hesit-group-name{font-size:13px;font-weight:500;color:var(--amber)}
+.hesit-group-date{font-size:11px;color:var(--text-muted)}
+.hesit-row{padding:10px 14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--white)}
+.hesit-row-info{flex:1}
+.hesit-row-ref{font-size:13px;font-weight:500}
+.hesit-row-cat{font-size:11px;color:var(--text-muted)}
+.btn-confirm-green{background:var(--green);color:white;border:none;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:500;cursor:pointer}
+.btn-remove-hesit{background:var(--white);color:var(--red);border:1px solid var(--red);border-radius:8px;padding:5px 10px;font-size:11px;cursor:pointer}
+/* AUTOCOMPLETE */
+.autocomplete-list{border:1px solid var(--border);border-radius:10px;background:var(--white);margin-top:4px;overflow:hidden}
+.autocomplete-item{padding:9px 14px;font-size:13px;cursor:pointer;border-top:1px solid var(--border)}
+.autocomplete-item:first-child{border-top:none}
+.autocomplete-item:active,.autocomplete-item:hover{background:var(--rose-light)}
 /* MODAL */
-.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:200; align-items:flex-end; justify-content:center; }
-.modal-overlay.open { display:flex; }
-.modal { background:var(--white); border-radius:20px 20px 0 0; padding:24px 20px 36px; width:100%; max-width:600px; }
-.modal h3 { font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--plum); margin-bottom:4px; }
-.modal p { font-size:13px; color:var(--text-muted); margin-bottom:16px; }
-.modal-ref { font-weight:500; color:var(--text); }
-.modal-actions { display:flex; gap:8px; margin-top:8px; }
-.modal-actions button { flex:1; padding:12px; border-radius:10px; font-size:14px; font-weight:500; cursor:pointer; }
-.btn-confirm { background:var(--plum); color:white; border:none; }
-.btn-cancel { background:var(--white); color:var(--text-muted); border:1px solid var(--border); }
-
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:flex-end;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:20px 20px 0 0;padding:24px 20px 40px;width:100%;max-width:600px}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--plum);margin-bottom:4px}
+.modal p{font-size:13px;color:var(--text-muted);margin-bottom:16px}
+.modal-ref{font-weight:500;color:var(--text)}
+.modal-actions{display:flex;gap:8px;margin-top:12px}
+.modal-actions button{flex:1;padding:12px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer}
+.btn-confirm{background:var(--plum);color:white;border:none}
+.btn-confirm-a{background:var(--amber);color:white;border:none}
+.btn-cancel{background:var(--white);color:var(--text-muted);border:1px solid var(--border)}
 /* EMPTY */
-.empty { text-align:center; padding:40px 20px; color:var(--text-muted); }
-.empty .icon { font-size:36px; margin-bottom:8px; }
-.empty p { font-size:14px; }
-
-/* Toast */
-.toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--text); color:white; padding:10px 20px; border-radius:10px; font-size:13px; z-index:300; opacity:0; transition:opacity .3s; pointer-events:none; white-space:nowrap; }
-.toast.show { opacity:1; }
-
-@media(min-width:600px){ .main{padding:20px 24px;} }
+.empty{text-align:center;padding:40px 20px;color:var(--text-muted)}
+.empty-icon{font-size:32px;margin-bottom:8px}
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:white;padding:10px 20px;border-radius:10px;font-size:13px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+@media(min-width:600px){.main{padding:20px 24px}}
 </style>
 </head>
 <body>
-
 <div class="header">
   <div class="header-inner">
     <div class="logo">Le comptoir de la mariée <span>by L&amp;S · Casablanca</span></div>
     <div class="header-badge" id="today-badge"></div>
   </div>
 </div>
-
 <div class="nav">
   <div class="nav-inner">
     <div class="tab active" onclick="switchTab('dispo')">Disponibilités</div>
     <div class="tab" onclick="switchTab('catalogue')">Catalogue</div>
-    <div class="tab" onclick="switchTab('gestion')">Gestion</div>
+    <div class="tab" onclick="switchTab('gestion')">
+      Gestion
+      <span class="tab-dot" id="hesit-dot"></span>
+    </div>
   </div>
 </div>
-
 <div class="main">
 
-  <!-- ═══ TAB 1 : DISPONIBILITÉS ═══ -->
+  <!-- ═══ DISPO ═══ -->
   <div class="view active" id="view-dispo">
     <div class="date-card">
       <h2>Vérifier les disponibilités</h2>
-      <p>Entrez la date du rendez-vous essayage pour voir les articles disponibles.</p>
+      <p>Date du rendez-vous essayage</p>
       <div class="date-input-wrap">
         <input type="date" id="check-date" oninput="checkDate()">
         <button class="btn-check" onclick="checkDate()">Vérifier</button>
       </div>
     </div>
-
     <div id="dispo-stats" style="display:none">
       <div class="stats-row">
-        <div class="stat-card stat-dispo"><div class="stat-num" id="cnt-dispo">0</div><div class="stat-label">Disponibles</div></div>
-        <div class="stat-card stat-resa"><div class="stat-num" id="cnt-resa">0</div><div class="stat-label">Réservés</div></div>
-        <div class="stat-card stat-total"><div class="stat-num" id="cnt-total">0</div><div class="stat-label">Total</div></div>
+        <div class="stat-card stat-dispo" id="stat-dispo" onclick="toggleStatFilter('dispo')">
+          <div class="stat-num" id="cnt-dispo">0</div>
+          <div class="stat-label">Disponibles</div>
+        </div>
+        <div class="stat-card stat-resa" id="stat-resa" onclick="toggleStatFilter('resa')">
+          <div class="stat-num" id="cnt-resa">0</div>
+          <div class="stat-label">Réservés</div>
+        </div>
+        <div class="stat-card stat-hesit" id="stat-hesit" onclick="toggleStatFilter('hesit')">
+          <div class="stat-num" id="cnt-hesit">0</div>
+          <div class="stat-label">Hésitations</div>
+        </div>
       </div>
-      <div class="filter-bar" id="dispo-filters"></div>
+      <div class="filter-section">
+        <div class="filter-label">Catégorie</div>
+        <div class="filter-bar" id="dispo-cat-filters"></div>
+      </div>
+      <div id="dispo-taille-section" style="display:none">
+        <div class="filter-section">
+          <div class="filter-label">Taille</div>
+          <div class="filter-bar" id="dispo-taille-filters"></div>
+        </div>
+      </div>
       <div class="results-header">
-        <h3 id="dispo-subtitle">Tous les articles</h3>
-        <label style="font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:4px;">
-          <input type="checkbox" id="show-resa" onchange="renderDispoList()" style="accent-color:var(--plum)"> Afficher réservés
-        </label>
+        <h3 id="dispo-subtitle"></h3>
+        <span class="show-all-link" id="reset-filters-link" onclick="resetFilters()" style="display:none">Tout afficher</span>
       </div>
       <div id="dispo-list"></div>
     </div>
-    <div id="dispo-empty" class="empty" style="display:none">
-      <div class="icon">🌸</div>
-      <p>Aucun article trouvé pour cette sélection.</p>
-    </div>
   </div>
 
-  <!-- ═══ TAB 2 : CATALOGUE ═══ -->
+  <!-- ═══ CATALOGUE ═══ -->
   <div class="view" id="view-catalogue">
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
       <input type="text" id="search-input" placeholder="Rechercher une référence…" oninput="renderCatalogue()">
     </div>
-    <div class="filter-bar" id="cat-filters"></div>
+    <div class="filter-bar" style="margin-bottom:12px" id="cat-filters"></div>
     <div id="catalogue-list"></div>
   </div>
 
-  <!-- ═══ TAB 3 : GESTION ═══ -->
+  <!-- ═══ GESTION ═══ -->
   <div class="view" id="view-gestion">
+
+    <!-- HÉSITATIONS EN COURS -->
+    <div class="form-card hesit-card" id="hesit-section" style="display:none">
+      <h2>💛 Hésitations en cours</h2>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px">Confirmez la robe choisie — les autres hésitations de la mariée seront libérées automatiquement.</p>
+      <div id="hesit-list"></div>
+    </div>
+
+    <!-- AJOUTER ARTICLE -->
     <div class="form-card">
       <h2>Ajouter un article</h2>
       <div class="form-group">
@@ -226,9 +251,14 @@ body { font-family:'DM Sans',sans-serif; background:var(--rose-pale); color:var(
           <input type="number" id="g-qty" value="1" min="0">
         </div>
       </div>
-      <button class="btn-add" onclick="addItem()">+ Ajouter au catalogue</button>
+      <div class="form-group" id="g-taille-group">
+        <label>Taille (robes uniquement)</label>
+        <input type="text" id="g-taille" placeholder="ex: 38">
+      </div>
+      <button class="btn-full btn-plum" onclick="addItem()">+ Ajouter au catalogue</button>
     </div>
 
+    <!-- MODIFIER QUANTITÉ -->
     <div class="form-card">
       <h2>Modifier une quantité</h2>
       <div class="form-group">
@@ -238,35 +268,47 @@ body { font-family:'DM Sans',sans-serif; background:var(--rose-pale); color:var(
       <div id="edit-list"></div>
     </div>
 
+    <!-- AJOUTER RÉSERVATION / HÉSITATION -->
     <div class="form-card">
-      <h2>Ajouter une réservation</h2>
+      <h2>Nouvelle réservation</h2>
+      <div class="form-group">
+        <label>Nom de la mariée *</label>
+        <input type="text" id="res-name" placeholder="ex: Fatima Benali">
+      </div>
       <div class="form-group">
         <label>Article *</label>
-        <input type="text" id="res-search" placeholder="Référence…" oninput="renderResList()">
-        <div id="res-list" style="margin-top:6px;"></div>
+        <select id="res-select" style="width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);outline:none">
+          <option value="">— Choisir un article —</option>
+        </select>
       </div>
       <div class="form-group">
         <label>Date du mariage *</label>
         <input type="date" id="res-date">
       </div>
-      <button class="btn-add" onclick="addReservation()">Confirmer la réservation</button>
+      <button class="btn-full btn-plum" onclick="addReservation('confirmed')" style="margin-bottom:8px">✓ Confirmer la réservation</button>
+      <button class="btn-full btn-amber" onclick="addReservation('hesitation')">💛 Mettre en hésitation</button>
     </div>
+
   </div>
+</div>
 
-</div><!-- /main -->
-
-<!-- MODAL CONFIRM RESA -->
+<!-- MODAL QUICK ACTION -->
 <div class="modal-overlay" id="modal">
   <div class="modal">
-    <h3>Ajouter une réservation</h3>
+    <h3 id="modal-title">Réservation</h3>
     <p>Article : <span class="modal-ref" id="modal-ref"></span></p>
+    <div class="form-group">
+      <label>Nom mariée</label>
+      <input type="text" id="modal-name" placeholder="Nom de la mariée">
+    </div>
     <div class="form-group">
       <label>Date du mariage</label>
       <input type="date" id="modal-date">
     </div>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal()">Annuler</button>
-      <button class="btn-confirm" onclick="confirmModal()">Confirmer</button>
+      <button class="btn-confirm-a" onclick="confirmModal('hesitation')">💛 Hésitation</button>
+      <button class="btn-confirm" onclick="confirmModal('confirmed')">✓ Réserver</button>
     </div>
   </div>
 </div>
@@ -274,257 +316,406 @@ body { font-family:'DM Sans',sans-serif; background:var(--rose-pale); color:var(
 <div class="toast" id="toast"></div>
 
 <script>
-// ── DATA ──────────────────────────────────────────────────────────────────────
-const INITIAL_DATA = [{"ref": "CL2124 T36", "qty": 5, "cat": "Robes", "reservations": ["2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-06-26", "2025-06-27", "2025-06-28", "2025-06-29", "2025-07-01", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-26", "2026-04-27", "2026-08-06", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12"]}, {"ref": "CL2124 T40", "qty": 2, "cat": "Robes", "reservations": ["2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22"]}, {"ref": "CL2128", "qty": 4, "cat": "Robes", "reservations": ["2025-01-30", "2025-01-31", "2025-02-01", "2025-02-02", "2025-02-03", "2025-02-04", "2025-02-05", "2025-02-06", "2025-02-07", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-17", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06"]}, {"ref": "SB3169", "qty": 1, "cat": "Robes", "reservations": ["2025-08-18", "2025-08-19", "2025-08-20", "2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25"]}, {"ref": "S10148", "qty": 4, "cat": "Robes", "reservations": ["2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-28", "2025-06-05", "2025-06-06", "2025-06-07", "2025-06-08", "2025-06-09", "2025-06-10", "2025-06-11", "2025-07-16", "2025-07-17", "2025-07-18", "2025-07-19", "2025-07-20", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06"]}, {"ref": "S10055", "qty": 2, "cat": "Robes", "reservations": ["2025-06-26", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01"]}, {"ref": "S10147", "qty": 5, "cat": "Robes", "reservations": ["2025-04-24", "2025-04-25", "2025-04-26", "2025-04-27", "2025-04-28", "2025-04-29", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-04", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20"]}, {"ref": "CL2089 T36", "qty": 11, "cat": "Robes", "reservations": ["2025-04-17", "2025-04-18", "2025-04-19", "2025-04-20", "2025-04-21", "2025-04-22", "2025-04-23", "2025-04-30", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-05-06", "2025-05-07", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-28", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-12", "2026-05-13"]}, {"ref": "S10155", "qty": 3, "cat": "Robes", "reservations": ["2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-14", "2025-06-12", "2025-06-13", "2025-06-14", "2025-06-15", "2025-06-16", "2025-06-17", "2025-06-18", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2026-09-18", "2026-09-19", "2026-09-20", "2026-09-21", "2026-09-22", "2026-09-23"]}, {"ref": "s10158 T40", "qty": 6, "cat": "Robes", "reservations": ["2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-28", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13"]}, {"ref": "s10158 T38", "qty": 0, "cat": "Robes", "reservations": ["2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-28", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06"]}, {"ref": "s10032", "qty": 0, "cat": "Robes", "reservations": []}, {"ref": "cl2097 T38", "qty": 1, "cat": "Robes", "reservations": ["2025-04-03", "2025-04-04", "2025-04-05", "2025-04-06", "2025-04-07", "2025-04-08", "2025-04-09"]}, {"ref": "cl2091", "qty": 1, "cat": "Robes", "reservations": ["2026-10-22", "2026-10-23", "2026-10-24", "2026-10-26", "2026-10-27", "2026-10-28"]}, {"ref": "cl2100", "qty": 1, "cat": "Robes", "reservations": ["2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01"]}, {"ref": "cl2097 T46", "qty": 1, "cat": "Robes", "reservations": ["2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16"]}, {"ref": "S10173 T44", "qty": 9, "cat": "Robes", "reservations": ["2025-05-24", "2025-05-25", "2025-05-26", "2025-05-28", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-08-29", "2025-08-30", "2025-08-31", "2025-09-01", "2025-09-02", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-05", "2025-12-05", "2025-12-06", "2025-12-07", "2025-12-08", "2025-12-09", "2025-12-10", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-03", "2026-07-04", "2026-07-05", "2026-07-06", "2026-07-07", "2026-07-08"]}, {"ref": "S10173 T40", "qty": 11, "cat": "Robes", "reservations": ["2025-11-07", "2025-11-08", "2025-11-09", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-22", "2025-11-23", "2025-11-24", "2025-11-25", "2025-11-26", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-12", "2026-04-13", "2026-04-14", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-05-25", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-05-30", "2026-05-31", "2026-06-01", "2026-06-02", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-06", "2026-06-07", "2026-06-08", "2026-06-09", "2026-06-10", "2026-09-25", "2026-09-26", "2026-09-27", "2026-09-28", "2026-09-29", "2026-09-30"]}, {"ref": "kwelan T40", "qty": 6, "cat": "Robes", "reservations": ["2025-04-03", "2025-04-04", "2025-04-05", "2025-04-06", "2025-04-07", "2025-04-08", "2025-04-09", "2025-04-10", "2025-04-11", "2025-04-12", "2025-04-13", "2025-04-14", "2025-04-15", "2025-04-16", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-27", "2026-04-28", "2026-04-29", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22", "2026-05-23", "2026-05-24"]}, {"ref": "kwelan T36", "qty": 5, "cat": "Robes", "reservations": ["2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24", "2025-12-27", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31"]}, {"ref": "S10165", "qty": 3, "cat": "Robes", "reservations": ["2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-11", "2026-05-12", "2026-05-13"]}, {"ref": "Kate T38", "qty": 1, "cat": "Robes", "reservations": ["2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-04-08"]}, {"ref": "Kate T42", "qty": 0, "cat": "Robes", "reservations": []}, {"ref": "CL2089 T42", "qty": 3, "cat": "Robes", "reservations": ["2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-31"]}, {"ref": "SB3153 T34", "qty": 1, "cat": "Robes", "reservations": ["2025-06-24", "2025-06-25", "2025-06-26", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02"]}, {"ref": "S10135 T42", "qty": 1, "cat": "Robes", "reservations": ["2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10"]}, {"ref": "cl2099 T34", "qty": 2, "cat": "Robes", "reservations": ["2025-06-27", "2025-06-28", "2025-06-30", "2025-07-01", "2025-07-02", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-13", "2026-01-14"]}, {"ref": "cl2099 T42", "qty": 1, "cat": "Robes", "reservations": ["2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31"]}, {"ref": "s10135 T38", "qty": 8, "cat": "Robes", "reservations": ["2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-26", "2025-08-27", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2026-01-15", "2026-01-16", "2026-01-17", "2026-01-18", "2026-01-19", "2026-01-20", "2026-04-30", "2026-05-01", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-06-17", "2026-09-11", "2026-09-12", "2026-09-13", "2026-09-14", "2026-09-15", "2026-09-16"]}, {"ref": "s10167", "qty": 0, "cat": "Robes", "reservations": []}, {"ref": "s10184", "qty": 2, "cat": "Robes", "reservations": ["2025-10-29", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-05", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09"]}, {"ref": "sb3193", "qty": 1, "cat": "Robes", "reservations": ["2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-13", "2026-01-14", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-04-14"]}, {"ref": "S10211", "qty": 1, "cat": "Robes", "reservations": ["2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13"]}, {"ref": "Nelly", "qty": 6, "cat": "Robes", "reservations": ["2024-12-13", "2024-12-14", "2024-12-15", "2024-12-16", "2024-12-17", "2024-12-18", "2024-12-19", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-14", "2025-06-27", "2025-06-28", "2025-06-30", "2025-07-01", "2025-07-02", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-21", "2026-03-22", "2026-03-23", "2026-03-24", "2026-03-25"]}, {"ref": "Victoria", "qty": 0, "cat": "Robes", "reservations": []}, {"ref": "vienna", "qty": 1, "cat": "Robes", "reservations": ["2025-07-01", "2025-07-02", "2025-07-03", "2025-07-04"]}, {"ref": "briana", "qty": 2, "cat": "Robes", "reservations": ["2025-06-18", "2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-11-20", "2025-11-21", "2025-11-22", "2025-11-23", "2025-11-24", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12"]}, {"ref": "BELLA", "qty": 9, "cat": "Robes", "reservations": ["2025-04-04", "2025-04-05", "2025-04-06", "2025-04-07", "2025-04-08", "2025-04-09", "2025-04-29", "2025-04-30", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-05-06", "2025-05-07", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-14", "2025-05-15", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2026-07-30", "2026-07-31", "2026-08-02", "2026-08-03", "2026-08-04"]}, {"ref": "2615", "qty": 4, "cat": "Robes", "reservations": ["2024-12-20", "2024-12-21", "2024-12-22", "2024-12-23", "2024-12-24", "2024-12-25", "2024-12-26", "2025-06-24", "2025-06-25", "2025-06-26", "2025-06-27", "2025-06-28", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01"]}, {"ref": "VALERIE", "qty": 7, "cat": "Robes", "reservations": ["2025-02-06", "2025-02-07", "2025-02-08", "2025-02-09", "2025-02-10", "2025-02-11", "2025-02-12", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-14", "2025-06-27", "2025-06-28", "2025-06-30", "2025-07-01", "2025-07-02", "2025-08-15", "2025-08-16", "2025-08-17", "2025-08-18", "2025-08-19", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-06-17"]}, {"ref": "MINEL", "qty": 5, "cat": "Robes", "reservations": ["2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-26", "2025-08-27", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-07-16", "2026-07-17", "2026-07-18", "2026-07-19", "2026-07-20", "2026-07-21", "2026-07-22"]}, {"ref": "ZUHAL", "qty": 5, "cat": "Robes", "reservations": ["2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-28", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-10-06", "2025-10-07", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16"]}, {"ref": "MARLA", "qty": 0, "cat": "Robes", "reservations": []}, {"ref": "3197", "qty": 1, "cat": "Robes", "reservations": ["2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22"]}, {"ref": "DEA", "qty": 0, "cat": "Robes", "reservations": []}, {"ref": "hijab 36", "qty": 0, "cat": "Hijabs", "reservations": []}, {"ref": "hijab 38", "qty": 1, "cat": "Hijabs", "reservations": ["2026-04-08", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-04-14"]}, {"ref": "voile kobeisy", "qty": 0, "cat": "Voiles", "reservations": ["2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04"]}, {"ref": "voile long brodé cathedral(S371)", "qty": 3, "cat": "Voiles", "reservations": ["2025-04-17", "2025-04-18", "2025-04-19", "2025-04-20", "2025-04-21", "2025-04-22", "2025-04-23", "2025-05-15", "2025-05-16", "2025-05-17", "2025-05-18", "2025-05-19", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-13", "2026-01-14", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-25", "2026-09-26", "2026-09-27", "2026-09-28", "2026-09-29", "2026-09-30"]}, {"ref": "voie long brodé (S701)", "qty": 2, "cat": "Voiles", "reservations": ["2025-04-24", "2025-04-25", "2025-04-26", "2025-04-27", "2025-04-28", "2025-04-29", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-08-19", "2025-08-20", "2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-09-02", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01"]}, {"ref": "voile long perlé (S19-300)", "qty": 3, "cat": "Voiles", "reservations": ["2024-12-20", "2024-12-21", "2024-12-22", "2024-12-23", "2024-12-24", "2024-12-25", "2024-12-26", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2025-06-12", "2025-06-13", "2025-06-14", "2025-06-15", "2025-06-16", "2025-06-17", "2025-06-18", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-05", "2025-12-06", "2025-12-07", "2025-12-08", "2025-12-09", "2025-12-10", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-17", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-06", "2026-06-07", "2026-06-08", "2026-06-09"]}, {"ref": "voile long simple (S43-280) x2", "qty": 6, "cat": "Voiles", "reservations": ["2024-12-13", "2024-12-14", "2024-12-15", "2024-12-16", "2025-02-06", "2025-02-07", "2025-02-08", "2025-02-09", "2025-02-10", "2025-02-11", "2025-02-12", "2025-04-03", "2025-04-04", "2025-04-05", "2025-04-06", "2025-04-07", "2025-04-08", "2025-04-09", "2025-04-10", "2025-04-11", "2025-04-12", "2025-04-13", "2025-04-14", "2025-04-15", "2025-04-16", "2025-04-26", "2025-04-27", "2025-04-28", "2025-04-29", "2025-04-30", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-05-07", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2025-05-29", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-06-05", "2025-06-06", "2025-06-07", "2025-06-08", "2025-06-09", "2025-06-10", "2025-06-11", "2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-07-17", "2025-07-18", "2025-07-19", "2025-07-20", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-08-15", "2025-08-16", "2025-08-17", "2025-08-18", "2025-08-19", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-21", "2026-03-22", "2026-03-23", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-26", "2026-04-27", "2026-04-28", "2026-04-29", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22", "2026-05-23", "2026-05-24", "2026-06-11", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-30", "2026-07-31", "2026-08-01", "2026-08-02", "2026-08-03", "2026-08-04", "2026-09-18", "2026-09-19", "2026-09-20", "2026-09-21", "2026-09-22", "2026-09-23"]}, {"ref": "voile long simple broderie X2", "qty": 0, "cat": "Voiles", "reservations": ["2024-12-13", "2024-12-14", "2024-12-15", "2024-12-16", "2025-02-06", "2025-02-07", "2025-02-08", "2025-02-09", "2025-02-10", "2025-02-11", "2025-02-12", "2025-05-07", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-08-29", "2025-08-30", "2025-08-31", "2025-09-01", "2025-09-02", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-07", "2025-11-08", "2025-11-09", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-22", "2025-11-23", "2025-11-24", "2025-11-25", "2025-11-26", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28"]}, {"ref": "voile espagnol", "qty": 2, "cat": "Voiles", "reservations": ["2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-06-26", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-26", "2025-08-27", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-26", "2026-04-27", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-25", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-05-30", "2026-05-31", "2026-06-01", "2026-06-02", "2026-06-03", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-06-17", "2026-07-16", "2026-07-17", "2026-07-18", "2026-07-19", "2026-07-20", "2026-07-21", "2026-07-22", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12"]}, {"ref": "voile s10135", "qty": 0, "cat": "Voiles", "reservations": ["2025-09-04", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2026-01-15", "2026-01-16", "2026-01-17", "2026-01-18", "2026-01-19", "2026-01-20", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06", "2026-09-11", "2026-09-12", "2026-09-13", "2026-09-14", "2026-09-15", "2026-09-16"]}, {"ref": "voile double simple satin", "qty": 0, "cat": "Voiles", "reservations": ["2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22"]}, {"ref": "voile double brode vintage", "qty": 0, "cat": "Voiles", "reservations": ["2026-03-25", "2026-03-26", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31"]}, {"ref": "voile brodé vintage 2026", "qty": 0, "cat": "Voiles", "reservations": ["2026-03-25", "2026-03-26", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13", "2026-06-11", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-07-02", "2026-07-03", "2026-07-04", "2026-07-05", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31"]}, {"ref": "voile mi long perlé (S19-120)", "qty": 0, "cat": "Voiles", "reservations": []}, {"ref": "voile mi long simple (S43-120)", "qty": 0, "cat": "Voiles", "reservations": []}, {"ref": "voile mi long brillant (S47-120)", "qty": 1, "cat": "Voiles", "reservations": ["2025-01-30", "2025-01-31", "2025-02-01", "2025-02-02", "2025-02-03", "2025-02-04", "2025-02-05", "2025-02-06", "2025-02-07"]}, {"ref": "voile simple court (S145-075)", "qty": 0, "cat": "Voiles", "reservations": []}, {"ref": "voile court perlé extremités (S444-075)", "qty": 0, "cat": "Voiles", "reservations": ["2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-05"]}, {"ref": "voile court perlé (S220-080)", "qty": 0, "cat": "Voiles", "reservations": []}, {"ref": "voile hijab perlé", "qty": 0, "cat": "Voiles", "reservations": ["2026-04-08", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-04-14", "2026-06-17", "2026-06-18", "2026-06-19", "2026-06-20", "2026-06-21", "2026-06-22", "2026-06-23"]}, {"ref": "voile hijab fleurs", "qty": 0, "cat": "Voiles", "reservations": []}, {"ref": "echarpe ras de cou X2", "qty": 1, "cat": "Boleros", "reservations": ["2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-26", "2026-04-27", "2026-09-25", "2026-09-26", "2026-09-27", "2026-09-28", "2026-09-29", "2026-09-30"]}, {"ref": "cape brodée", "qty": 0, "cat": "Boleros", "reservations": ["2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-06-04", "2026-06-05", "2026-06-06", "2026-06-07", "2026-06-08", "2026-06-09", "2026-06-10", "2026-08-06", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12"]}, {"ref": "diadème bandeau petit (BB-675)", "qty": 2, "cat": "Coiffes", "reservations": ["2025-02-06", "2025-02-07", "2025-02-08", "2025-02-09", "2025-02-10", "2025-02-11", "2025-02-12", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-05", "2025-12-06", "2025-12-07", "2025-12-08", "2025-12-09", "2025-12-10", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-21", "2026-03-22", "2026-03-23", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-26", "2026-04-27"]}, {"ref": "diadème bandeau grand (BB-7620)", "qty": 0, "cat": "Coiffes", "reservations": []}, {"ref": "diadème  meghan (BB-610)", "qty": 0, "cat": "Coiffes", "reservations": []}, {"ref": "diademe turque grand (BB-656)", "qty": 2, "cat": "Coiffes", "reservations": ["2025-04-03", "2025-04-04", "2025-04-05", "2025-04-06", "2025-04-07", "2025-04-08", "2025-04-09", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-09-02", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24"]}, {"ref": "diadème turque petit (BB-651) X3", "qty": 6, "cat": "Coiffes", "reservations": ["2024-12-20", "2024-12-21", "2024-12-22", "2024-12-23", "2024-12-24", "2024-12-25", "2024-12-26", "2025-01-30", "2025-01-31", "2025-02-01", "2025-02-02", "2025-02-03", "2025-02-04", "2025-02-05", "2025-02-06", "2025-02-07", "2025-04-10", "2025-04-11", "2025-04-12", "2025-04-13", "2025-04-14", "2025-04-15", "2025-04-16", "2025-04-24", "2025-04-25", "2025-04-26", "2025-04-27", "2025-04-28", "2025-04-29", "2025-05-07", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2025-06-05", "2025-06-06", "2025-06-07", "2025-06-08", "2025-06-09", "2025-06-10", "2025-06-11", "2025-06-12", "2025-06-13", "2025-06-14", "2025-06-15", "2025-06-16", "2025-06-17", "2025-06-18", "2025-06-24", "2025-06-25", "2025-06-26", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-08-15", "2025-08-16", "2025-08-17", "2025-08-18", "2025-08-19", "2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-26", "2025-08-27", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-11-07", "2025-11-08", "2025-11-09", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-22", "2025-11-23", "2025-11-24", "2025-11-25", "2025-11-26", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-06-11", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19", "2026-06-20", "2026-06-21", "2026-06-22", "2026-06-23", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01", "2026-09-18", "2026-09-19", "2026-09-20", "2026-09-21", "2026-09-22", "2026-09-23"]}, {"ref": "diadème princesse BB283", "qty": 0, "cat": "Coiffes", "reservations": ["2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-01-15", "2026-01-16", "2026-01-17", "2026-01-18", "2026-01-19", "2026-01-20", "2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13"]}, {"ref": "diadème double arc (BB-706) X2", "qty": 2, "cat": "Coiffes", "reservations": ["2025-04-04", "2025-04-05", "2025-04-06", "2025-04-07", "2025-04-08", "2025-04-09", "2025-04-17", "2025-04-18", "2025-04-19", "2025-04-20", "2025-04-21", "2025-04-22", "2025-04-23", "2025-04-29", "2025-04-30", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2025-05-29", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-08-15", "2025-08-16", "2025-08-17", "2025-08-18", "2025-08-19", "2025-08-20", "2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-26", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-07", "2025-11-08", "2025-11-09", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-04-14", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-26", "2026-04-27", "2026-04-28", "2026-04-29", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-01", "2026-08-02", "2026-08-03", "2026-08-04", "2026-09-11", "2026-09-12", "2026-09-13", "2026-09-14", "2026-09-15", "2026-09-16", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28"]}, {"ref": "diadème perlé ( BB-241)", "qty": 2, "cat": "Coiffes", "reservations": ["2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-04-08", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09"]}, {"ref": "broche perlée (BB-233)", "qty": 0, "cat": "Broches", "reservations": ["2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-05"]}, {"ref": "broche fleurs (BB-7606)", "qty": 1, "cat": "Broches", "reservations": ["2025-06-12", "2025-06-13", "2025-06-14", "2025-06-15", "2025-06-16", "2025-06-17", "2025-06-18", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2025-12-27", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31", "2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13"]}, {"ref": "broche longue (BB_234)", "qty": 1, "cat": "Broches", "reservations": ["2024-12-13", "2024-12-14", "2024-12-15", "2024-12-16", "2025-04-17", "2025-04-18", "2025-04-19", "2025-04-20", "2025-04-21", "2025-04-22", "2025-04-23", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17"]}, {"ref": "diadème tendance walima X2", "qty": 2, "cat": "Coiffes", "reservations": ["2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-07-17", "2025-07-18", "2025-07-19", "2025-07-20", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-08-29", "2025-08-30", "2025-08-31", "2025-09-01", "2025-09-02", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-13", "2026-01-14", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06", "2026-06-04", "2026-06-05", "2026-06-06", "2026-06-07", "2026-06-08", "2026-06-09", "2026-06-10", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01", "2026-08-06", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12"]}, {"ref": "couronne walima", "qty": 0, "cat": "Coiffes", "reservations": ["2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23"]}, {"ref": "broche de coté fadna", "qty": 0, "cat": "Broches", "reservations": []}, {"ref": "gants perlés (GL-76011)", "qty": 1, "cat": "Gants & Manches", "reservations": ["2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22"]}, {"ref": "manches s10165", "qty": 0, "cat": "Gants & Manches", "reservations": ["2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04"]}, {"ref": "gants simples satinés brillants", "qty": 0, "cat": "Gants & Manches", "reservations": []}, {"ref": "gants strass (GL-76003)", "qty": 1, "cat": "Gants & Manches", "reservations": ["2025-04-10", "2025-04-11", "2025-04-12", "2025-04-13", "2025-04-14", "2025-04-15", "2025-04-16", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-29", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31"]}, {"ref": "gants tulle", "qty": 0, "cat": "Gants & Manches", "reservations": ["2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24"]}, {"ref": "gants libanais (GL-76025)", "qty": 0, "cat": "Gants & Manches", "reservations": ["2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-06-05", "2025-06-06", "2025-06-07", "2025-06-08", "2025-06-09", "2025-06-10", "2025-06-11", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-05", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31"]}, {"ref": "manches robe briana", "qty": 0, "cat": "Gants & Manches", "reservations": ["2026-08-06", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12"]}, {"ref": "gants satinés mattes", "qty": 0, "cat": "Gants & Manches", "reservations": ["2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09"]}, {"ref": "manches s10211", "qty": 0, "cat": "Gants & Manches", "reservations": ["2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09"]}, {"ref": "nœuds 1", "qty": 0, "cat": "Accessoires", "reservations": []}, {"ref": "nœuds 2", "qty": 0, "cat": "Accessoires", "reservations": []}, {"ref": "manches bouffantes (SL003)", "qty": 0, "cat": "Gants & Manches", "reservations": ["2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04"]}, {"ref": "manches robe 40 bouffantes", "qty": 0, "cat": "Gants & Manches", "reservations": ["2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04"]}, {"ref": "boléro BOL-05", "qty": 1, "cat": "Boleros", "reservations": ["2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-11-07", "2025-11-08", "2025-11-09", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-22", "2025-11-23", "2025-11-24", "2025-11-25", "2025-11-26", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-13", "2026-01-14", "2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-06-04", "2026-06-05", "2026-06-06", "2026-06-07", "2026-06-08", "2026-06-09", "2026-06-10"]}, {"ref": "BOL 08", "qty": 0, "cat": "Boleros", "reservations": ["2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-21", "2026-03-22", "2026-03-23", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13"]}, {"ref": "Boléro BOL-14", "qty": 0, "cat": "Boleros", "reservations": ["2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-15", "2026-01-16", "2026-01-17", "2026-01-18", "2026-01-19", "2026-01-20", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22"]}, {"ref": "cerceau sima X4", "qty": 2, "cat": "Accessoires", "reservations": ["2025-01-30", "2025-01-31", "2025-02-01", "2025-02-02", "2025-02-03", "2025-02-04", "2025-02-05", "2025-02-06", "2025-02-07", "2025-04-29", "2025-04-30", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13", "2026-07-31", "2026-08-01", "2026-08-02", "2026-08-03", "2026-08-04"]}, {"ref": "cerceau poirier X3 S M L", "qty": 0, "cat": "Accessoires", "reservations": ["2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-29", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-08-15", "2025-08-16", "2025-08-17", "2025-08-18", "2025-08-19", "2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-26", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-22", "2025-12-23", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-06-17", "2026-09-11", "2026-09-12", "2026-09-13", "2026-09-14", "2026-09-15", "2026-09-16"]}, {"ref": "bouts de silicone", "qty": 1, "cat": "Accessoires", "reservations": ["2025-04-29", "2025-04-30", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-07-17", "2025-07-18", "2025-07-19", "2025-07-20", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03"]}, {"ref": "ceinture perles", "qty": 0, "cat": "Accessoires", "reservations": ["2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24"]}, {"ref": "tapes- scotch", "qty": 0, "cat": "Accessoires", "reservations": ["2025-05-29", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16"]}, {"ref": "bolero bateau perlé", "qty": 1, "cat": "Boleros", "reservations": ["2025-06-26", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09"]}, {"ref": "surjupe  tulle kwelan", "qty": 0, "cat": "Boleros", "reservations": ["2025-07-17", "2025-07-18", "2025-07-19", "2025-07-20", "2025-07-21", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16"]}, {"ref": "surjupe kobeisy", "qty": 0, "cat": "Boleros", "reservations": []}, {"ref": "surjupe satinée cl2124", "qty": 0, "cat": "Boleros", "reservations": []}, {"ref": "bolero 40 strass", "qty": 0, "cat": "Boleros", "reservations": ["2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-11-07", "2025-11-08", "2025-11-09", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-22", "2025-11-23", "2025-11-24", "2025-11-25", "2025-11-26", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-25", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-05-30", "2026-05-31", "2026-06-01", "2026-06-02", "2026-06-03", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01"]}, {"ref": "bolero 40 dentelle", "qty": 0, "cat": "Boleros", "reservations": ["2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13"]}, {"ref": "bolero 44", "qty": 0, "cat": "Boleros", "reservations": ["2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-08-28", "2025-08-29", "2025-08-30", "2025-08-31", "2025-09-01", "2025-09-02"]}, {"ref": "bolero 42", "qty": 0, "cat": "Boleros", "reservations": ["2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13"]}, {"ref": "collier perles fin", "qty": 0, "cat": "Bijoux", "reservations": ["2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28"]}, {"ref": "collier perles gros", "qty": 0, "cat": "Bijoux", "reservations": []}, {"ref": "boucles doreilles perles", "qty": 0, "cat": "Bijoux", "reservations": ["2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-04-08", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28"]}, {"ref": "parure walima", "qty": 1, "cat": "Bijoux", "reservations": ["2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-07-17", "2025-07-18", "2025-07-19", "2025-07-20", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-08-15", "2025-08-16", "2025-08-17", "2025-08-18", "2025-08-19", "2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-26", "2025-08-27", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-06-11", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16"]}];
+const INITIAL_DATA = [{"ref": "CL2124 T36", "qty": 5, "cat": "Robes", "taille": "36", "reservations": ["2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-06-26", "2025-06-27", "2025-06-28", "2025-06-29", "2025-07-01", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-26", "2026-04-27", "2026-08-06", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12"]}, {"ref": "CL2124 T40", "qty": 2, "cat": "Robes", "taille": "40", "reservations": ["2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22"]}, {"ref": "CL2128", "qty": 4, "cat": "Robes", "taille": null, "reservations": ["2025-01-30", "2025-01-31", "2025-02-01", "2025-02-02", "2025-02-03", "2025-02-04", "2025-02-05", "2025-02-06", "2025-02-07", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-17", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06"]}, {"ref": "SB3169", "qty": 1, "cat": "Robes", "taille": null, "reservations": ["2025-08-18", "2025-08-19", "2025-08-20", "2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25"]}, {"ref": "S10148", "qty": 4, "cat": "Robes", "taille": null, "reservations": ["2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-28", "2025-06-05", "2025-06-06", "2025-06-07", "2025-06-08", "2025-06-09", "2025-06-10", "2025-06-11", "2025-07-16", "2025-07-17", "2025-07-18", "2025-07-19", "2025-07-20", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06"]}, {"ref": "S10055", "qty": 2, "cat": "Robes", "taille": null, "reservations": ["2025-06-26", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01"]}, {"ref": "S10147", "qty": 5, "cat": "Robes", "taille": null, "reservations": ["2025-04-24", "2025-04-25", "2025-04-26", "2025-04-27", "2025-04-28", "2025-04-29", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-04", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20"]}, {"ref": "CL2089 T36", "qty": 11, "cat": "Robes", "taille": "36", "reservations": ["2025-04-17", "2025-04-18", "2025-04-19", "2025-04-20", "2025-04-21", "2025-04-22", "2025-04-23", "2025-04-30", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-05-06", "2025-05-07", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-28", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-12", "2026-05-13"]}, {"ref": "S10155", "qty": 3, "cat": "Robes", "taille": null, "reservations": ["2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-14", "2025-06-12", "2025-06-13", "2025-06-14", "2025-06-15", "2025-06-16", "2025-06-17", "2025-06-18", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2026-09-18", "2026-09-19", "2026-09-20", "2026-09-21", "2026-09-22", "2026-09-23"]}, {"ref": "s10158 T40", "qty": 6, "cat": "Robes", "taille": "40", "reservations": ["2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-28", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13"]}, {"ref": "s10158 T38", "qty": 0, "cat": "Robes", "taille": "38", "reservations": ["2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-28", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06"]}, {"ref": "s10032", "qty": 0, "cat": "Robes", "taille": null, "reservations": []}, {"ref": "cl2097 T38", "qty": 1, "cat": "Robes", "taille": "38", "reservations": ["2025-04-03", "2025-04-04", "2025-04-05", "2025-04-06", "2025-04-07", "2025-04-08", "2025-04-09"]}, {"ref": "cl2091", "qty": 1, "cat": "Robes", "taille": null, "reservations": ["2026-10-22", "2026-10-23", "2026-10-24", "2026-10-26", "2026-10-27", "2026-10-28"]}, {"ref": "cl2100", "qty": 1, "cat": "Robes", "taille": null, "reservations": ["2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01"]}, {"ref": "cl2097 T46", "qty": 1, "cat": "Robes", "taille": "46", "reservations": ["2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16"]}, {"ref": "S10173 T44", "qty": 9, "cat": "Robes", "taille": "44", "reservations": ["2025-05-24", "2025-05-25", "2025-05-26", "2025-05-28", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-08-29", "2025-08-30", "2025-08-31", "2025-09-01", "2025-09-02", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-05", "2025-12-05", "2025-12-06", "2025-12-07", "2025-12-08", "2025-12-09", "2025-12-10", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-03", "2026-07-04", "2026-07-05", "2026-07-06", "2026-07-07", "2026-07-08"]}, {"ref": "S10173 T40", "qty": 11, "cat": "Robes", "taille": "40", "reservations": ["2025-11-07", "2025-11-08", "2025-11-09", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-22", "2025-11-23", "2025-11-24", "2025-11-25", "2025-11-26", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-12", "2026-04-13", "2026-04-14", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-05-25", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-05-30", "2026-05-31", "2026-06-01", "2026-06-02", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-06", "2026-06-07", "2026-06-08", "2026-06-09", "2026-06-10", "2026-09-25", "2026-09-26", "2026-09-27", "2026-09-28", "2026-09-29", "2026-09-30"]}, {"ref": "kwelan T40", "qty": 6, "cat": "Robes", "taille": "40", "reservations": ["2025-04-03", "2025-04-04", "2025-04-05", "2025-04-06", "2025-04-07", "2025-04-08", "2025-04-09", "2025-04-10", "2025-04-11", "2025-04-12", "2025-04-13", "2025-04-14", "2025-04-15", "2025-04-16", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-27", "2026-04-28", "2026-04-29", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22", "2026-05-23", "2026-05-24"]}, {"ref": "kwelan T36", "qty": 5, "cat": "Robes", "taille": "36", "reservations": ["2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24", "2025-12-27", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31"]}, {"ref": "S10165", "qty": 3, "cat": "Robes", "taille": null, "reservations": ["2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-11", "2026-05-12", "2026-05-13"]}, {"ref": "Kate T38", "qty": 1, "cat": "Robes", "taille": "38", "reservations": ["2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-04-08"]}, {"ref": "Kate T42", "qty": 0, "cat": "Robes", "taille": "42", "reservations": []}, {"ref": "CL2089 T42", "qty": 3, "cat": "Robes", "taille": "42", "reservations": ["2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-31"]}, {"ref": "SB3153 T34", "qty": 1, "cat": "Robes", "taille": "34", "reservations": ["2025-06-24", "2025-06-25", "2025-06-26", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02"]}, {"ref": "S10135 T42", "qty": 1, "cat": "Robes", "taille": "42", "reservations": ["2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10"]}, {"ref": "cl2099 T34", "qty": 2, "cat": "Robes", "taille": "34", "reservations": ["2025-06-27", "2025-06-28", "2025-06-30", "2025-07-01", "2025-07-02", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-13", "2026-01-14"]}, {"ref": "cl2099 T42", "qty": 1, "cat": "Robes", "taille": "42", "reservations": ["2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31"]}, {"ref": "s10135 T38", "qty": 8, "cat": "Robes", "taille": "38", "reservations": ["2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-26", "2025-08-27", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2026-01-15", "2026-01-16", "2026-01-17", "2026-01-18", "2026-01-19", "2026-01-20", "2026-04-30", "2026-05-01", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-06-17", "2026-09-11", "2026-09-12", "2026-09-13", "2026-09-14", "2026-09-15", "2026-09-16"]}, {"ref": "s10167", "qty": 0, "cat": "Robes", "taille": null, "reservations": []}, {"ref": "s10184", "qty": 2, "cat": "Robes", "taille": null, "reservations": ["2025-10-29", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-05", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09"]}, {"ref": "sb3193", "qty": 1, "cat": "Robes", "taille": null, "reservations": ["2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-13", "2026-01-14", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-04-14"]}, {"ref": "S10211", "qty": 1, "cat": "Robes", "taille": null, "reservations": ["2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13"]}, {"ref": "Nelly", "qty": 6, "cat": "Robes", "taille": null, "reservations": ["2024-12-13", "2024-12-14", "2024-12-15", "2024-12-16", "2024-12-17", "2024-12-18", "2024-12-19", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-14", "2025-06-27", "2025-06-28", "2025-06-30", "2025-07-01", "2025-07-02", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-21", "2026-03-22", "2026-03-23", "2026-03-24", "2026-03-25"]}, {"ref": "Victoria", "qty": 0, "cat": "Robes", "taille": null, "reservations": []}, {"ref": "vienna", "qty": 1, "cat": "Robes", "taille": null, "reservations": ["2025-07-01", "2025-07-02", "2025-07-03", "2025-07-04"]}, {"ref": "briana", "qty": 2, "cat": "Robes", "taille": null, "reservations": ["2025-06-18", "2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-11-20", "2025-11-21", "2025-11-22", "2025-11-23", "2025-11-24", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12"]}, {"ref": "BELLA", "qty": 9, "cat": "Robes", "taille": null, "reservations": ["2025-04-04", "2025-04-05", "2025-04-06", "2025-04-07", "2025-04-08", "2025-04-09", "2025-04-29", "2025-04-30", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-05-06", "2025-05-07", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-14", "2025-05-15", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2026-07-30", "2026-07-31", "2026-08-02", "2026-08-03", "2026-08-04"]}, {"ref": "2615", "qty": 4, "cat": "Robes", "taille": null, "reservations": ["2024-12-20", "2024-12-21", "2024-12-22", "2024-12-23", "2024-12-24", "2024-12-25", "2024-12-26", "2025-06-24", "2025-06-25", "2025-06-26", "2025-06-27", "2025-06-28", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01"]}, {"ref": "VALERIE", "qty": 7, "cat": "Robes", "taille": null, "reservations": ["2025-02-06", "2025-02-07", "2025-02-08", "2025-02-09", "2025-02-10", "2025-02-11", "2025-02-12", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-14", "2025-06-27", "2025-06-28", "2025-06-30", "2025-07-01", "2025-07-02", "2025-08-15", "2025-08-16", "2025-08-17", "2025-08-18", "2025-08-19", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-06-17"]}, {"ref": "MINEL", "qty": 5, "cat": "Robes", "taille": null, "reservations": ["2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-26", "2025-08-27", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-07-16", "2026-07-17", "2026-07-18", "2026-07-19", "2026-07-20", "2026-07-21", "2026-07-22"]}, {"ref": "ZUHAL", "qty": 5, "cat": "Robes", "taille": null, "reservations": ["2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-28", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-10-06", "2025-10-07", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16"]}, {"ref": "MARLA", "qty": 0, "cat": "Robes", "taille": null, "reservations": []}, {"ref": "3197", "qty": 1, "cat": "Robes", "taille": null, "reservations": ["2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22"]}, {"ref": "DEA", "qty": 0, "cat": "Robes", "taille": null, "reservations": []}, {"ref": "hijab 36", "qty": 0, "cat": "Hijabs", "taille": null, "reservations": []}, {"ref": "hijab 38", "qty": 1, "cat": "Hijabs", "taille": null, "reservations": ["2026-04-08", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-04-14"]}, {"ref": "voile kobeisy", "qty": 0, "cat": "Voiles", "taille": null, "reservations": ["2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04"]}, {"ref": "voile long brodé cathedral(S371)", "qty": 3, "cat": "Voiles", "taille": null, "reservations": ["2025-04-17", "2025-04-18", "2025-04-19", "2025-04-20", "2025-04-21", "2025-04-22", "2025-04-23", "2025-05-15", "2025-05-16", "2025-05-17", "2025-05-18", "2025-05-19", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-13", "2026-01-14", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-25", "2026-09-26", "2026-09-27", "2026-09-28", "2026-09-29", "2026-09-30"]}, {"ref": "voie long brodé (S701)", "qty": 2, "cat": "Voiles", "taille": null, "reservations": ["2025-04-24", "2025-04-25", "2025-04-26", "2025-04-27", "2025-04-28", "2025-04-29", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-08-19", "2025-08-20", "2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-09-02", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01"]}, {"ref": "voile long perlé (S19-300)", "qty": 3, "cat": "Voiles", "taille": null, "reservations": ["2024-12-20", "2024-12-21", "2024-12-22", "2024-12-23", "2024-12-24", "2024-12-25", "2024-12-26", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2025-06-12", "2025-06-13", "2025-06-14", "2025-06-15", "2025-06-16", "2025-06-17", "2025-06-18", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-05", "2025-12-06", "2025-12-07", "2025-12-08", "2025-12-09", "2025-12-10", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-17", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-06", "2026-06-07", "2026-06-08", "2026-06-09"]}, {"ref": "voile long simple (S43-280) x2", "qty": 6, "cat": "Voiles", "taille": null, "reservations": ["2024-12-13", "2024-12-14", "2024-12-15", "2024-12-16", "2025-02-06", "2025-02-07", "2025-02-08", "2025-02-09", "2025-02-10", "2025-02-11", "2025-02-12", "2025-04-03", "2025-04-04", "2025-04-05", "2025-04-06", "2025-04-07", "2025-04-08", "2025-04-09", "2025-04-10", "2025-04-11", "2025-04-12", "2025-04-13", "2025-04-14", "2025-04-15", "2025-04-16", "2025-04-26", "2025-04-27", "2025-04-28", "2025-04-29", "2025-04-30", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-05-07", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2025-05-29", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-06-05", "2025-06-06", "2025-06-07", "2025-06-08", "2025-06-09", "2025-06-10", "2025-06-11", "2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-07-17", "2025-07-18", "2025-07-19", "2025-07-20", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-08-15", "2025-08-16", "2025-08-17", "2025-08-18", "2025-08-19", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-21", "2026-03-22", "2026-03-23", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-26", "2026-04-27", "2026-04-28", "2026-04-29", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22", "2026-05-23", "2026-05-24", "2026-06-11", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-30", "2026-07-31", "2026-08-01", "2026-08-02", "2026-08-03", "2026-08-04", "2026-09-18", "2026-09-19", "2026-09-20", "2026-09-21", "2026-09-22", "2026-09-23"]}, {"ref": "voile long simple broderie X2", "qty": 0, "cat": "Voiles", "taille": null, "reservations": ["2024-12-13", "2024-12-14", "2024-12-15", "2024-12-16", "2025-02-06", "2025-02-07", "2025-02-08", "2025-02-09", "2025-02-10", "2025-02-11", "2025-02-12", "2025-05-07", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-08-29", "2025-08-30", "2025-08-31", "2025-09-01", "2025-09-02", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-07", "2025-11-08", "2025-11-09", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-22", "2025-11-23", "2025-11-24", "2025-11-25", "2025-11-26", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28"]}, {"ref": "voile espagnol", "qty": 2, "cat": "Voiles", "taille": null, "reservations": ["2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-06-26", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-26", "2025-08-27", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-26", "2026-04-27", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-25", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-05-30", "2026-05-31", "2026-06-01", "2026-06-02", "2026-06-03", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-06-17", "2026-07-16", "2026-07-17", "2026-07-18", "2026-07-19", "2026-07-20", "2026-07-21", "2026-07-22", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12"]}, {"ref": "voile s10135", "qty": 0, "cat": "Voiles", "taille": null, "reservations": ["2025-09-04", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2026-01-15", "2026-01-16", "2026-01-17", "2026-01-18", "2026-01-19", "2026-01-20", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06", "2026-09-11", "2026-09-12", "2026-09-13", "2026-09-14", "2026-09-15", "2026-09-16"]}, {"ref": "voile double simple satin", "qty": 0, "cat": "Voiles", "taille": null, "reservations": ["2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22"]}, {"ref": "voile double brode vintage", "qty": 0, "cat": "Voiles", "taille": null, "reservations": ["2026-03-25", "2026-03-26", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31"]}, {"ref": "voile brodé vintage 2026", "qty": 0, "cat": "Voiles", "taille": null, "reservations": ["2026-03-25", "2026-03-26", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13", "2026-06-11", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-07-02", "2026-07-03", "2026-07-04", "2026-07-05", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31"]}, {"ref": "voile mi long perlé (S19-120)", "qty": 0, "cat": "Voiles", "taille": null, "reservations": []}, {"ref": "voile mi long simple (S43-120)", "qty": 0, "cat": "Voiles", "taille": null, "reservations": []}, {"ref": "voile mi long brillant (S47-120)", "qty": 1, "cat": "Voiles", "taille": null, "reservations": ["2025-01-30", "2025-01-31", "2025-02-01", "2025-02-02", "2025-02-03", "2025-02-04", "2025-02-05", "2025-02-06", "2025-02-07"]}, {"ref": "voile simple court (S145-075)", "qty": 0, "cat": "Voiles", "taille": null, "reservations": []}, {"ref": "voile court perlé extremités (S444-075)", "qty": 0, "cat": "Voiles", "taille": null, "reservations": ["2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-05"]}, {"ref": "voile court perlé (S220-080)", "qty": 0, "cat": "Voiles", "taille": null, "reservations": []}, {"ref": "voile hijab perlé", "qty": 0, "cat": "Voiles", "taille": null, "reservations": ["2026-04-08", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-04-14", "2026-06-17", "2026-06-18", "2026-06-19", "2026-06-20", "2026-06-21", "2026-06-22", "2026-06-23"]}, {"ref": "voile hijab fleurs", "qty": 0, "cat": "Voiles", "taille": null, "reservations": []}, {"ref": "echarpe ras de cou X2", "qty": 1, "cat": "Boleros", "taille": null, "reservations": ["2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-26", "2026-04-27", "2026-09-25", "2026-09-26", "2026-09-27", "2026-09-28", "2026-09-29", "2026-09-30"]}, {"ref": "cape brodée", "qty": 0, "cat": "Boleros", "taille": null, "reservations": ["2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-06-04", "2026-06-05", "2026-06-06", "2026-06-07", "2026-06-08", "2026-06-09", "2026-06-10", "2026-08-06", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12"]}, {"ref": "diadème bandeau petit (BB-675)", "qty": 2, "cat": "Coiffes", "taille": null, "reservations": ["2025-02-06", "2025-02-07", "2025-02-08", "2025-02-09", "2025-02-10", "2025-02-11", "2025-02-12", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-05", "2025-12-06", "2025-12-07", "2025-12-08", "2025-12-09", "2025-12-10", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-21", "2026-03-22", "2026-03-23", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-26", "2026-04-27"]}, {"ref": "diadème bandeau grand (BB-7620)", "qty": 0, "cat": "Coiffes", "taille": null, "reservations": []}, {"ref": "diadème  meghan (BB-610)", "qty": 0, "cat": "Coiffes", "taille": null, "reservations": []}, {"ref": "diademe turque grand (BB-656)", "qty": 2, "cat": "Coiffes", "taille": null, "reservations": ["2025-04-03", "2025-04-04", "2025-04-05", "2025-04-06", "2025-04-07", "2025-04-08", "2025-04-09", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-09-02", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24"]}, {"ref": "diadème turque petit (BB-651) X3", "qty": 6, "cat": "Coiffes", "taille": null, "reservations": ["2024-12-20", "2024-12-21", "2024-12-22", "2024-12-23", "2024-12-24", "2024-12-25", "2024-12-26", "2025-01-30", "2025-01-31", "2025-02-01", "2025-02-02", "2025-02-03", "2025-02-04", "2025-02-05", "2025-02-06", "2025-02-07", "2025-04-10", "2025-04-11", "2025-04-12", "2025-04-13", "2025-04-14", "2025-04-15", "2025-04-16", "2025-04-24", "2025-04-25", "2025-04-26", "2025-04-27", "2025-04-28", "2025-04-29", "2025-05-07", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2025-06-05", "2025-06-06", "2025-06-07", "2025-06-08", "2025-06-09", "2025-06-10", "2025-06-11", "2025-06-12", "2025-06-13", "2025-06-14", "2025-06-15", "2025-06-16", "2025-06-17", "2025-06-18", "2025-06-24", "2025-06-25", "2025-06-26", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-08-15", "2025-08-16", "2025-08-17", "2025-08-18", "2025-08-19", "2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-26", "2025-08-27", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-11-07", "2025-11-08", "2025-11-09", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-22", "2025-11-23", "2025-11-24", "2025-11-25", "2025-11-26", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-06-11", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19", "2026-06-20", "2026-06-21", "2026-06-22", "2026-06-23", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01", "2026-09-18", "2026-09-19", "2026-09-20", "2026-09-21", "2026-09-22", "2026-09-23"]}, {"ref": "diadème princesse BB283", "qty": 0, "cat": "Coiffes", "taille": null, "reservations": ["2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-01-15", "2026-01-16", "2026-01-17", "2026-01-18", "2026-01-19", "2026-01-20", "2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13"]}, {"ref": "diadème double arc (BB-706) X2", "qty": 2, "cat": "Coiffes", "taille": null, "reservations": ["2025-04-04", "2025-04-05", "2025-04-06", "2025-04-07", "2025-04-08", "2025-04-09", "2025-04-17", "2025-04-18", "2025-04-19", "2025-04-20", "2025-04-21", "2025-04-22", "2025-04-23", "2025-04-29", "2025-04-30", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2025-05-29", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-08-15", "2025-08-16", "2025-08-17", "2025-08-18", "2025-08-19", "2025-08-20", "2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-26", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-07", "2025-11-08", "2025-11-09", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-04-14", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-26", "2026-04-27", "2026-04-28", "2026-04-29", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-01", "2026-08-02", "2026-08-03", "2026-08-04", "2026-09-11", "2026-09-12", "2026-09-13", "2026-09-14", "2026-09-15", "2026-09-16", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28"]}, {"ref": "diadème perlé ( BB-241)", "qty": 2, "cat": "Coiffes", "taille": null, "reservations": ["2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-28", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-04-08", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09"]}, {"ref": "broche perlée (BB-233)", "qty": 0, "cat": "Broches", "taille": null, "reservations": ["2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-05"]}, {"ref": "broche fleurs (BB-7606)", "qty": 1, "cat": "Broches", "taille": null, "reservations": ["2025-06-12", "2025-06-13", "2025-06-14", "2025-06-15", "2025-06-16", "2025-06-17", "2025-06-18", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2025-12-27", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31", "2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13"]}, {"ref": "broche longue (BB_234)", "qty": 1, "cat": "Broches", "taille": null, "reservations": ["2024-12-13", "2024-12-14", "2024-12-15", "2024-12-16", "2025-04-17", "2025-04-18", "2025-04-19", "2025-04-20", "2025-04-21", "2025-04-22", "2025-04-23", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17"]}, {"ref": "diadème tendance walima X2", "qty": 2, "cat": "Coiffes", "taille": null, "reservations": ["2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-07-17", "2025-07-18", "2025-07-19", "2025-07-20", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-08-29", "2025-08-30", "2025-08-31", "2025-09-01", "2025-09-02", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-13", "2026-01-14", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-05-04", "2026-05-05", "2026-05-06", "2026-06-04", "2026-06-05", "2026-06-06", "2026-06-07", "2026-06-08", "2026-06-09", "2026-06-10", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01", "2026-08-06", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12"]}, {"ref": "couronne walima", "qty": 0, "cat": "Coiffes", "taille": null, "reservations": ["2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23"]}, {"ref": "broche de coté fadna", "qty": 0, "cat": "Broches", "taille": null, "reservations": []}, {"ref": "gants perlés (GL-76011)", "qty": 1, "cat": "Gants & Manches", "taille": null, "reservations": ["2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22"]}, {"ref": "manches s10165", "qty": 0, "cat": "Gants & Manches", "taille": null, "reservations": ["2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04"]}, {"ref": "gants simples satinés brillants", "qty": 0, "cat": "Gants & Manches", "taille": null, "reservations": []}, {"ref": "gants strass (GL-76003)", "qty": 1, "cat": "Gants & Manches", "taille": null, "reservations": ["2025-04-10", "2025-04-11", "2025-04-12", "2025-04-13", "2025-04-14", "2025-04-15", "2025-04-16", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-05-29", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31"]}, {"ref": "gants tulle", "qty": 0, "cat": "Gants & Manches", "taille": null, "reservations": ["2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24"]}, {"ref": "gants libanais (GL-76025)", "qty": 0, "cat": "Gants & Manches", "taille": null, "reservations": ["2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-06-05", "2025-06-06", "2025-06-07", "2025-06-08", "2025-06-09", "2025-06-10", "2025-06-11", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04", "2025-11-05", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31"]}, {"ref": "manches robe briana", "qty": 0, "cat": "Gants & Manches", "taille": null, "reservations": ["2026-08-06", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12"]}, {"ref": "gants satinés mattes", "qty": 0, "cat": "Gants & Manches", "taille": null, "reservations": ["2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09"]}, {"ref": "manches s10211", "qty": 0, "cat": "Gants & Manches", "taille": null, "reservations": ["2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09"]}, {"ref": "nœuds 1", "qty": 0, "cat": "Accessoires", "taille": null, "reservations": []}, {"ref": "nœuds 2", "qty": 0, "cat": "Accessoires", "taille": null, "reservations": []}, {"ref": "manches bouffantes (SL003)", "qty": 0, "cat": "Gants & Manches", "taille": null, "reservations": ["2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04"]}, {"ref": "manches robe 40 bouffantes", "qty": 0, "cat": "Gants & Manches", "taille": null, "reservations": ["2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-01", "2025-11-02", "2025-11-03", "2025-11-04"]}, {"ref": "boléro BOL-05", "qty": 1, "cat": "Boleros", "taille": null, "reservations": ["2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-11-07", "2025-11-08", "2025-11-09", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-22", "2025-11-23", "2025-11-24", "2025-11-25", "2025-11-26", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-13", "2026-01-14", "2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-06-04", "2026-06-05", "2026-06-06", "2026-06-07", "2026-06-08", "2026-06-09", "2026-06-10"]}, {"ref": "BOL 08", "qty": 0, "cat": "Boleros", "taille": null, "reservations": ["2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-21", "2026-03-22", "2026-03-23", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13"]}, {"ref": "Boléro BOL-14", "qty": 0, "cat": "Boleros", "taille": null, "reservations": ["2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-26", "2025-12-27", "2025-12-28", "2025-12-29", "2025-12-30", "2025-12-31", "2026-01-08", "2026-01-09", "2026-01-10", "2026-01-11", "2026-01-12", "2026-01-15", "2026-01-16", "2026-01-17", "2026-01-18", "2026-01-19", "2026-01-20", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22"]}, {"ref": "cerceau sima X4", "qty": 2, "cat": "Accessoires", "taille": null, "reservations": ["2025-01-30", "2025-01-31", "2025-02-01", "2025-02-02", "2025-02-03", "2025-02-04", "2025-02-05", "2025-02-06", "2025-02-07", "2025-04-29", "2025-04-30", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13", "2026-07-31", "2026-08-01", "2026-08-02", "2026-08-03", "2026-08-04"]}, {"ref": "cerceau poirier X3 S M L", "qty": 0, "cat": "Accessoires", "taille": null, "reservations": ["2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-13", "2025-05-14", "2025-05-29", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-08-15", "2025-08-16", "2025-08-17", "2025-08-18", "2025-08-19", "2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-26", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-09-30", "2025-10-01", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-06", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-12", "2025-12-13", "2025-12-14", "2025-12-15", "2025-12-16", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-22", "2025-12-23", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16", "2026-06-17", "2026-09-11", "2026-09-12", "2026-09-13", "2026-09-14", "2026-09-15", "2026-09-16"]}, {"ref": "bouts de silicone", "qty": 1, "cat": "Accessoires", "taille": null, "reservations": ["2025-04-29", "2025-04-30", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-04", "2025-05-05", "2025-07-17", "2025-07-18", "2025-07-19", "2025-07-20", "2025-11-28", "2025-11-29", "2025-11-30", "2025-12-01", "2025-12-02", "2025-12-03"]}, {"ref": "ceinture perles", "qty": 0, "cat": "Accessoires", "taille": null, "reservations": ["2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-09-18", "2025-09-19", "2025-09-20", "2025-09-21", "2025-09-22", "2025-09-23", "2025-09-24"]}, {"ref": "tapes- scotch", "qty": 0, "cat": "Accessoires", "taille": null, "reservations": ["2025-05-29", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-02", "2025-06-03", "2025-06-04", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16"]}, {"ref": "bolero bateau perlé", "qty": 1, "cat": "Boleros", "taille": null, "reservations": ["2025-06-26", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09"]}, {"ref": "surjupe  tulle kwelan", "qty": 0, "cat": "Boleros", "taille": null, "reservations": ["2025-07-17", "2025-07-18", "2025-07-19", "2025-07-20", "2025-07-21", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-05", "2025-08-06", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16"]}, {"ref": "surjupe kobeisy", "qty": 0, "cat": "Boleros", "taille": null, "reservations": []}, {"ref": "surjupe satinée cl2124", "qty": 0, "cat": "Boleros", "taille": null, "reservations": []}, {"ref": "bolero 40 strass", "qty": 0, "cat": "Boleros", "taille": null, "reservations": ["2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-11-07", "2025-11-08", "2025-11-09", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-22", "2025-11-23", "2025-11-24", "2025-11-25", "2025-11-26", "2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-25", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-05-30", "2026-05-31", "2026-06-01", "2026-06-02", "2026-06-03", "2026-06-26", "2026-06-27", "2026-06-28", "2026-06-29", "2026-06-30", "2026-07-01"]}, {"ref": "bolero 40 dentelle", "qty": 0, "cat": "Boleros", "taille": null, "reservations": ["2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13"]}, {"ref": "bolero 44", "qty": 0, "cat": "Boleros", "taille": null, "reservations": ["2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-08-28", "2025-08-29", "2025-08-30", "2025-08-31", "2025-09-01", "2025-09-02"]}, {"ref": "bolero 42", "qty": 0, "cat": "Boleros", "taille": null, "reservations": ["2025-12-18", "2025-12-19", "2025-12-20", "2025-12-21", "2025-12-22", "2025-12-23", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13"]}, {"ref": "collier perles fin", "qty": 0, "cat": "Bijoux", "taille": null, "reservations": ["2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28"]}, {"ref": "collier perles gros", "qty": 0, "cat": "Bijoux", "taille": null, "reservations": []}, {"ref": "boucles doreilles perles", "qty": 0, "cat": "Bijoux", "taille": null, "reservations": ["2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-04-08", "2026-05-07", "2026-05-08", "2026-05-09", "2026-05-10", "2026-05-11", "2026-05-12", "2026-05-13", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28"]}, {"ref": "parure walima", "qty": 1, "cat": "Bijoux", "taille": null, "reservations": ["2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-06-24", "2025-06-25", "2025-06-27", "2025-06-28", "2025-06-29", "2025-06-30", "2025-07-01", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-06", "2025-07-07", "2025-07-08", "2025-07-09", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-07-14", "2025-07-15", "2025-07-16", "2025-07-17", "2025-07-18", "2025-07-19", "2025-07-20", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-28", "2025-08-15", "2025-08-16", "2025-08-17", "2025-08-18", "2025-08-19", "2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-08-26", "2025-08-27", "2025-10-09", "2025-10-10", "2025-10-11", "2025-10-12", "2025-10-13", "2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-21", "2025-10-22", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-06-11", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-15", "2026-06-16"]}];
 
-let items = JSON.parse(localStorage.getItem('lcs_items') || 'null') || INITIAL_DATA.map(d=>({...d, reservations:[...d.reservations]}));
+// ── STATE ────────────────────────────────────────────────────────────────────
+let items = JSON.parse(localStorage.getItem('lcs_items') || 'null')
+  || INITIAL_DATA.map(d=>({...d, reservations:[...d.reservations], hesitations:[]}));
+
+// Migrate old data (add hesitations field if missing)
+items.forEach(i=>{ if(!i.hesitations) i.hesitations=[]; });
+
 function save(){ localStorage.setItem('lcs_items', JSON.stringify(items)); }
 
-// ── UTILS ──────────────────────────────────────────────────────────────────────
+// ── FILTERS STATE ────────────────────────────────────────────────────────────
+let dispoCatFilter = 'Tous';
+let dispoTailleFilter = 'Toutes';
+let dispoStatFilter = null; // 'dispo' | 'resa' | 'hesit' | null
+let catCatFilter = 'Tous';
+
+// ── UTILS ────────────────────────────────────────────────────────────────────
 const CATS = ['Robes','Voiles','Coiffes','Broches','Gants & Manches','Boleros','Accessoires','Bijoux','Hijabs'];
-const CAT_ICONS = {Robes:'👗',Voiles:'🤍',Coiffes:'👑',Broches:'✨',
-  'Gants & Manches':'🧤',Boleros:'🧣',Accessoires:'🎀',Bijoux:'💎',Hijabs:'🌙'};
-function isReserved(item, date){ return item.reservations.includes(date); }
+const CAT_ICONS = {Robes:'👗',Voiles:'🤍',Coiffes:'👑',Broches:'✨','Gants & Manches':'🧤',Boleros:'🧣',Accessoires:'🎀',Bijoux:'💎',Hijabs:'🌙'};
+const TAILLES = ['34','36','38','40','42','44','46'];
+
 function pad(n){ return String(n).padStart(2,'0'); }
-function today(){ const d=new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function todayStr(){ const d=new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
 function formatDate(s){ if(!s) return ''; const [y,m,d]=s.split('-'); return `${d}/${m}/${y}`; }
-function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+function esc(s){ return String(s).replace(/'/g,"\\'"); }
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2400); }
 
-// ── INIT ──────────────────────────────────────────────────────────────────────
-document.getElementById('today-badge').textContent = formatDate(today());
-document.getElementById('check-date').value = today();
+function isReserved(item, date){ return item.reservations.includes(date); }
+function isHesitation(item, date){ return (item.hesitations||[]).some(h=>h.date===date); }
+function getHesitName(item, date){ const h=(item.hesitations||[]).find(h=>h.date===date); return h?h.name:''; }
 
-// ── TABS ──────────────────────────────────────────────────────────────────────
+// ── INIT ─────────────────────────────────────────────────────────────────────
+document.getElementById('today-badge').textContent = formatDate(todayStr());
+document.getElementById('check-date').value = todayStr();
+document.getElementById('g-cat').addEventListener('change', function(){ 
+  document.getElementById('g-taille-group').style.display = this.value==='Robes'?'block':'none';
+});
+
+// ── TABS ─────────────────────────────────────────────────────────────────────
 function switchTab(name){
-  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['dispo','catalogue','gestion'][i]===name));
+  ['dispo','catalogue','gestion'].forEach((t,i)=>{
+    document.querySelectorAll('.tab')[i].classList.toggle('active',t===name);
+  });
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-'+name).classList.add('active');
   if(name==='catalogue') renderCatalogue();
-  if(name==='gestion'){ renderEditList(); renderResList(); }
+  if(name==='gestion'){ renderHesitations(); renderEditList(); populateResSelect(); }
+  updateHesitDot();
 }
 
-// ── ACTIVE CATEGORY FILTER STATE ─────────────────────────────────────────────
-let dispoActiveCat = 'Tous';
-let catActiveCat = 'Tous';
+function updateHesitDot(){
+  const count = items.reduce((s,i)=>(i.hesitations||[]).length+s,0);
+  document.getElementById('hesit-dot').classList.toggle('show', count>0);
+}
 
-// ── TAB 1: DISPO ─────────────────────────────────────────────────────────────
+// ── STAT FILTER ──────────────────────────────────────────────────────────────
+function toggleStatFilter(type){
+  dispoStatFilter = dispoStatFilter===type ? null : type;
+  ['dispo','resa','hesit'].forEach(t=>{
+    document.getElementById('stat-'+t).classList.toggle('active-filter', dispoStatFilter===t);
+  });
+  const hasFilter = dispoStatFilter !== null;
+  document.getElementById('reset-filters-link').style.display = hasFilter ? 'block' : 'none';
+  renderDispoList();
+}
+
+function resetFilters(){
+  dispoStatFilter = null;
+  dispoCatFilter = 'Tous';
+  dispoTailleFilter = 'Toutes';
+  ['dispo','resa','hesit'].forEach(t=>document.getElementById('stat-'+t).classList.remove('active-filter'));
+  document.getElementById('reset-filters-link').style.display='none';
+  buildDispoFilters();
+  renderDispoList();
+}
+
+// ── DISPO ────────────────────────────────────────────────────────────────────
 function checkDate(){
   const date = document.getElementById('check-date').value;
   if(!date) return;
-  dispoActiveCat = 'Tous';
-  buildDispoFilters(date);
-  renderDispoList();
+  dispoStatFilter = null;
+  dispoCatFilter = 'Tous';
+  dispoTailleFilter = 'Toutes';
   document.getElementById('dispo-stats').style.display='block';
-}
-
-function buildDispoFilters(date){
-  const cats = ['Tous',...CATS.filter(c=>items.some(i=>i.cat===c))];
-  const bar = document.getElementById('dispo-filters');
-  bar.innerHTML = cats.map(c=>`<div class="filter-chip${c===dispoActiveCat?' active':''}" onclick="setDispoFilter('${c}')">${c==='Tous'?'Tous':CAT_ICONS[c]+' '+c}</div>`).join('');
-  updateDispoStats();
-}
-
-function setDispoFilter(cat){
-  dispoActiveCat = cat;
-  document.querySelectorAll('#dispo-filters .filter-chip').forEach(el=>{
-    el.classList.toggle('active', el.textContent.includes(cat)||(cat==='Tous'&&el.textContent==='Tous'));
-  });
+  buildDispoFilters();
   renderDispoList();
 }
 
-function updateDispoStats(){
+function buildDispoFilters(){
   const date = document.getElementById('check-date').value;
-  if(!date) return;
-  const total = items.length;
-  const resa = items.filter(i=>isReserved(i,date)).length;
-  const dispo = total - resa;
-  document.getElementById('cnt-dispo').textContent = dispo;
-  document.getElementById('cnt-resa').textContent = resa;
-  document.getElementById('cnt-total').textContent = total;
+  // Cat chips
+  const cats = ['Tous',...CATS.filter(c=>items.some(i=>i.cat===c))];
+  document.getElementById('dispo-cat-filters').innerHTML = cats.map(c=>
+    `<div class="filter-chip${c===dispoCatFilter?' active':''}" onclick="setDispoCat('${esc(c)}')">${c==='Tous'?'Tous':(CAT_ICONS[c]||'')+' '+c}</div>`
+  ).join('');
+  // Taille chips (only for robes)
+  const showTaille = (dispoCatFilter==='Tous'||dispoCatFilter==='Robes');
+  document.getElementById('dispo-taille-section').style.display = showTaille?'block':'none';
+  if(showTaille){
+    const availTailles = TAILLES.filter(t=>items.some(i=>i.cat==='Robes'&&i.taille===t));
+    document.getElementById('dispo-taille-filters').innerHTML =
+      ['Toutes',...availTailles].map(t=>
+        `<div class="filter-chip taille-chip${t===dispoTailleFilter?' active':''}" onclick="setDispoTaille('${t}')">${t==='Toutes'?'Toutes':t}</div>`
+      ).join('');
+  }
+}
+
+function setDispoCat(cat){
+  dispoCatFilter=cat;
+  if(cat!=='Robes'&&cat!=='Tous') dispoTailleFilter='Toutes';
+  buildDispoFilters();
+  renderDispoList();
+}
+function setDispoTaille(t){
+  dispoTailleFilter=t;
+  document.querySelectorAll('#dispo-taille-filters .filter-chip').forEach(el=>
+    el.classList.toggle('active', el.textContent===t));
+  renderDispoList();
 }
 
 function renderDispoList(){
   const date = document.getElementById('check-date').value;
-  const showResa = document.getElementById('show-resa').checked;
   if(!date) return;
-  
-  let filtered = items;
-  if(dispoActiveCat !== 'Tous') filtered = filtered.filter(i=>i.cat===dispoActiveCat);
-  if(!showResa) filtered = filtered.filter(i=>!isReserved(i,date));
 
-  updateDispoStats();
-  document.getElementById('dispo-subtitle').textContent = 
-    showResa ? `${filtered.length} article${filtered.length>1?'s':''}` : `${filtered.length} disponible${filtered.length>1?'s':''}`;
-  
+  let all = items;
+  if(dispoCatFilter!=='Tous') all=all.filter(i=>i.cat===dispoCatFilter);
+  if(dispoTailleFilter!=='Toutes') all=all.filter(i=>i.taille===dispoTailleFilter);
+
+  // Compute counts on filtered set
+  const cntResa = all.filter(i=>isReserved(i,date)).length;
+  const cntHesit = all.filter(i=>isHesitation(i,date)&&!isReserved(i,date)).length;
+  const cntDispo = all.length - cntResa - cntHesit;
+  document.getElementById('cnt-dispo').textContent = cntDispo;
+  document.getElementById('cnt-resa').textContent = cntResa;
+  document.getElementById('cnt-hesit').textContent = cntHesit;
+
+  // Apply stat filter
+  let filtered = all;
+  if(dispoStatFilter==='dispo') filtered=all.filter(i=>!isReserved(i,date)&&!isHesitation(i,date));
+  if(dispoStatFilter==='resa')  filtered=all.filter(i=>isReserved(i,date));
+  if(dispoStatFilter==='hesit') filtered=all.filter(i=>isHesitation(i,date)&&!isReserved(i,date));
+
+  const subtitle = dispoStatFilter
+    ? `${filtered.length} article${filtered.length>1?'s':''} — filtre actif`
+    : `${filtered.length} article${filtered.length>1?'s':''}`;
+  document.getElementById('dispo-subtitle').textContent = subtitle;
+
   const list = document.getElementById('dispo-list');
-  const empty = document.getElementById('dispo-empty');
-  if(!filtered.length){ list.innerHTML=''; empty.style.display='block'; return; }
-  empty.style.display='none';
+  if(!filtered.length){ list.innerHTML='<div class="empty"><div class="empty-icon">🌸</div><p>Aucun article pour cette sélection.</p></div>'; return; }
 
   list.innerHTML = filtered.map(item=>{
     const resa = isReserved(item,date);
-    const low = !resa && item.qty<=2 && item.qty>0;
-    const dotCls = resa?'dot-resa':low?'dot-low':'dot-dispo';
-    const badgeCls = resa?'badge-resa':low?'badge-low':'badge-dispo';
-    const badgeTxt = resa?'Réservé':low?'Stock faible':'Disponible';
-    return `<div class="item-card${resa?' unavailable':''}">
-      <div class="item-dot ${dotCls}"></div>
-      <div class="item-info">
-        <div class="item-ref">${item.ref}</div>
-        <div class="item-cat">${CAT_ICONS[item.cat]||''} ${item.cat}</div>
+    const hesit = !resa && isHesitation(item,date);
+    const hesitName = hesit ? getHesitName(item,date) : '';
+    const low = !resa && !hesit && item.qty<=2 && item.qty>0;
+    const dotCls = resa?'dot-resa':hesit?'dot-hesit':low?'dot-low':'dot-dispo';
+    const badgeCls = resa?'badge-resa':hesit?'badge-hesit':low?'badge-low':'badge-dispo';
+    const badgeTxt = resa?'Réservé':hesit?'En hésitation':low?'Stock faible':'Disponible';
+    const taillePill = item.taille?`<span class="taille-pill">T${item.taille}</span>`:'';
+    const hesitInfo = hesit?`<div style="font-size:11px;color:var(--amber);margin-top:3px">💛 ${hesitName}</div>`:'';
+    const actions = !resa?`<div class="item-actions">
+      ${hesit
+        ? `<button class="btn-sm btn-danger" onclick="removeHesitation('${esc(item.ref)}','${date}')">Libérer</button>`
+        : `<button class="btn-sm btn-hesit" onclick="openModal('${esc(item.ref)}','${date}','hesit')">💛 Hésitation</button>
+           <button class="btn-sm btn-resa-q" onclick="openModal('${esc(item.ref)}','${date}','resa')">Réserver</button>`
+      }
+    </div>`:'';
+    return `<div class="item-card${resa?' unavailable':''}${hesit?' hesit-border':''}">
+      <div class="item-card-row">
+        <div class="item-dot ${dotCls}"></div>
+        <div class="item-info">
+          <div class="item-ref">${item.ref}</div>
+          <div class="item-sub">${CAT_ICONS[item.cat]||''} ${item.cat} ${taillePill}</div>
+          ${hesitInfo}
+        </div>
+        <div class="item-status">
+          <span class="badge ${badgeCls}">${badgeTxt}</span>
+          <div class="item-qty">${item.qty} en boutique</div>
+        </div>
       </div>
-      <div class="item-status">
-        <span class="badge ${badgeCls}">${badgeTxt}</span>
-        <div class="item-qty">${item.qty} en boutique</div>
-        ${!resa?`<button class="btn-resa" onclick="openModal('${item.ref.replace(/'/g,"\\'")}','${date}')">+ Réserver</button>`:''}
-      </div>
+      ${actions}
     </div>`;
   }).join('');
 }
 
-// ── TAB 2: CATALOGUE ─────────────────────────────────────────────────────────
+function removeHesitation(ref, date){
+  const item=items.find(i=>i.ref===ref);
+  if(!item) return;
+  item.hesitations=(item.hesitations||[]).filter(h=>h.date!==date);
+  save(); renderDispoList(); updateHesitDot(); showToast('Hésitation libérée');
+}
+
+// ── CATALOGUE ────────────────────────────────────────────────────────────────
 function renderCatalogue(){
   const q = document.getElementById('search-input').value.toLowerCase().trim();
   let filtered = items.filter(i=>!q||i.ref.toLowerCase().includes(q)||i.cat.toLowerCase().includes(q));
-  if(catActiveCat!=='Tous') filtered=filtered.filter(i=>i.cat===catActiveCat);
+  if(catCatFilter!=='Tous') filtered=filtered.filter(i=>i.cat===catCatFilter);
 
-  // Build category filter chips (first render)
-  const bar = document.getElementById('cat-filters');
-  if(!bar.children.length || !q){
-    const cats = ['Tous',...CATS.filter(c=>items.some(i=>i.cat===c))];
-    bar.innerHTML = cats.map(c=>`<div class="filter-chip${c===catActiveCat?' active':''}" onclick="setCatFilter('${c}')">${c==='Tous'?'Tous':CAT_ICONS[c]+' '+c}</div>`).join('');
-  }
+  const bar=document.getElementById('cat-filters');
+  const cats=['Tous',...CATS.filter(c=>items.some(i=>i.cat===c))];
+  bar.innerHTML=cats.map(c=>`<div class="filter-chip${c===catCatFilter?' active':''}" onclick="setCatFilter('${esc(c)}')">${c==='Tous'?'Tous':(CAT_ICONS[c]||'')+' '+c}</div>`).join('');
 
-  const list = document.getElementById('catalogue-list');
-  if(!filtered.length){ list.innerHTML='<div class="empty"><div class="icon">🔍</div><p>Aucun résultat.</p></div>'; return; }
-  
-  const bycat = {};
-  filtered.forEach(i=>{ (bycat[i.cat]||(bycat[i.cat]=[])).push(i); });
-  list.innerHTML = Object.entries(bycat).map(([cat,citems])=>`
+  const list=document.getElementById('catalogue-list');
+  if(!filtered.length){ list.innerHTML='<div class="empty"><div class="empty-icon">🔍</div><p>Aucun résultat.</p></div>'; return; }
+  const bycat={};
+  filtered.forEach(i=>(bycat[i.cat]||(bycat[i.cat]=[])).push(i));
+  list.innerHTML=Object.entries(bycat).map(([cat,citems])=>`
     <div class="cat-group">
-      <div class="cat-title">${CAT_ICONS[cat]||''} ${cat} <span style="font-weight:300">(${citems.length})</span></div>
+      <div class="cat-title">${CAT_ICONS[cat]||''} ${cat} (${citems.length})</div>
       ${citems.map(item=>`<div class="item-card">
-        <div class="item-dot ${item.qty>2?'dot-dispo':item.qty>0?'dot-low':'dot-resa'}"></div>
-        <div class="item-info">
-          <div class="item-ref">${item.ref}</div>
-          <div class="item-cat">${item.reservations.length} réservation${item.reservations.length>1?'s':''}</div>
-        </div>
-        <div class="item-status">
-          <span class="badge ${item.qty>2?'badge-dispo':item.qty>0?'badge-low':'badge-resa'}">${item.qty} dispo</span>
-          <div style="margin-top:4px;display:flex;gap:4px;justify-content:flex-end">
-            <button class="btn-resa" onclick="quickEdit('${item.ref.replace(/'/g,"\\'")}')">✏️</button>
+        <div class="item-card-row">
+          <div class="item-dot ${item.qty>2?'dot-dispo':item.qty>0?'dot-low':'dot-resa'}"></div>
+          <div class="item-info">
+            <div class="item-ref">${item.ref}</div>
+            <div class="item-sub">${item.reservations.length} résa${(item.hesitations||[]).length?` · ${item.hesitations.length} hésit`:''}${item.taille?` <span class="taille-pill">T${item.taille}</span>`:''}</div>
+          </div>
+          <div class="item-status">
+            <span class="badge ${item.qty>2?'badge-dispo':item.qty>0?'badge-low':'badge-resa'}">${item.qty} dispo</span>
+            <div class="item-actions" style="margin-top:6px"><button class="btn-sm" onclick="goEdit('${esc(item.ref)}')">✏️ Modifier</button></div>
           </div>
         </div>
       </div>`).join('')}
     </div>`).join('');
 }
-function setCatFilter(cat){
-  catActiveCat=cat;
-  document.querySelectorAll('#cat-filters .filter-chip').forEach(el=>{
-    el.classList.toggle('active',el.textContent.includes(cat)||(cat==='Tous'&&el.textContent==='Tous'));
-  });
-  renderCatalogue();
-}
-function quickEdit(ref){
-  switchTab('gestion');
-  document.getElementById('edit-search').value=ref;
-  renderEditList();
-  document.getElementById('edit-search').scrollIntoView({behavior:'smooth',block:'center'});
-}
+function setCatFilter(cat){ catCatFilter=cat; renderCatalogue(); }
+function goEdit(ref){ switchTab('gestion'); document.getElementById('edit-search').value=ref; renderEditList(); setTimeout(()=>document.getElementById('edit-search').scrollIntoView({behavior:'smooth',block:'center'}),100); }
 
-// ── TAB 3: GESTION ───────────────────────────────────────────────────────────
+// ── GESTION ───────────────────────────────────────────────────────────────────
 function addItem(){
-  const ref = document.getElementById('g-ref').value.trim();
-  const cat = document.getElementById('g-cat').value;
-  const qty = parseInt(document.getElementById('g-qty').value)||0;
+  const ref=document.getElementById('g-ref').value.trim();
+  const cat=document.getElementById('g-cat').value;
+  const qty=parseInt(document.getElementById('g-qty').value)||0;
+  const taille=cat==='Robes'?document.getElementById('g-taille').value.trim()||null:null;
   if(!ref){ showToast('Veuillez saisir une référence.'); return; }
   if(items.find(i=>i.ref.toLowerCase()===ref.toLowerCase())){ showToast('Cette référence existe déjà.'); return; }
-  items.push({ref,cat,qty,reservations:[]});
-  save();
-  document.getElementById('g-ref').value='';
-  document.getElementById('g-qty').value='1';
+  items.push({ref,cat,qty,taille,reservations:[],hesitations:[]});
+  save(); document.getElementById('g-ref').value=''; document.getElementById('g-qty').value='1'; document.getElementById('g-taille').value='';
+  populateResSelect();
   showToast('✓ Article ajouté : '+ref);
 }
 
 function renderEditList(){
-  const q = document.getElementById('edit-search').value.toLowerCase().trim();
-  const filtered = !q ? [] : items.filter(i=>i.ref.toLowerCase().includes(q)).slice(0,8);
-  document.getElementById('edit-list').innerHTML = filtered.map(item=>`
+  const q=document.getElementById('edit-search').value.toLowerCase().trim();
+  const filtered=!q?[]:items.filter(i=>i.ref.toLowerCase().includes(q)).slice(0,8);
+  document.getElementById('edit-list').innerHTML=filtered.map(item=>`
     <div class="item-card" style="margin-bottom:6px">
-      <div class="item-info"><div class="item-ref">${item.ref}</div><div class="item-cat">${item.cat}</div></div>
-      <div style="display:flex;align-items:center;gap:8px">
-        <button class="btn-resa" style="width:28px;height:28px;font-size:16px" onclick="adjustQty('${item.ref.replace(/'/g,"\\'")}', -1)">−</button>
-        <span style="min-width:24px;text-align:center;font-weight:500">${item.qty}</span>
-        <button class="btn-resa" style="width:28px;height:28px;font-size:16px" onclick="adjustQty('${item.ref.replace(/'/g,"\\'")}', 1)">+</button>
-        <button class="btn-resa" style="color:var(--red)" onclick="deleteItem('${item.ref.replace(/'/g,"\\'")}')">🗑</button>
+      <div class="item-card-row">
+        <div class="item-info"><div class="item-ref">${item.ref}</div><div class="item-sub">${item.cat}${item.taille?` · T${item.taille}`:''}</div></div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button class="btn-sm" style="width:28px;height:28px;padding:0;text-align:center;font-size:15px" onclick="adjQty('${esc(item.ref)}',-1)">−</button>
+          <span style="min-width:22px;text-align:center;font-weight:500">${item.qty}</span>
+          <button class="btn-sm" style="width:28px;height:28px;padding:0;text-align:center;font-size:15px" onclick="adjQty('${esc(item.ref)}',1)">+</button>
+          <button class="btn-sm btn-danger" onclick="deleteItem('${esc(item.ref)}')">🗑</button>
+        </div>
       </div>
     </div>`).join('');
 }
-function adjustQty(ref, delta){
-  const item=items.find(i=>i.ref===ref);
-  if(!item) return;
-  item.qty=Math.max(0,item.qty+delta);
-  save(); renderEditList(); showToast('Quantité mise à jour : '+item.qty);
-}
-function deleteItem(ref){
-  if(!confirm('Supprimer "'+ref+'" ?')) return;
-  items=items.filter(i=>i.ref!==ref);
-  save(); renderEditList(); renderCatalogue(); showToast('Article supprimé.');
+function adjQty(ref,d){ const i=items.find(x=>x.ref===ref); if(!i)return; i.qty=Math.max(0,i.qty+d); save(); renderEditList(); showToast('Quantité : '+i.qty); }
+function deleteItem(ref){ if(!confirm('Supprimer "'+ref+'" ?'))return; items=items.filter(i=>i.ref!==ref); save(); renderEditList(); renderCatalogue(); showToast('Article supprimé.'); }
+
+function populateResSelect(){
+  const sel=document.getElementById('res-select');
+  const current=sel.value;
+  sel.innerHTML='<option value="">— Choisir un article —</option>';
+  const CATS_ORDER=['Robes','Voiles','Coiffes','Broches','Gants & Manches','Boleros','Accessoires','Bijoux','Hijabs'];
+  CATS_ORDER.forEach(cat=>{
+    const catItems=items.filter(i=>i.cat===cat);
+    if(!catItems.length) return;
+    const grp=document.createElement('optgroup');
+    grp.label=(CAT_ICONS[cat]||'')+' '+cat;
+    catItems.forEach(i=>{
+      const opt=document.createElement('option');
+      opt.value=i.ref;
+      opt.textContent=i.ref+(i.taille?' — T'+i.taille:'')+(i.qty>0?' ('+i.qty+' dispo)':' (0 dispo)');
+      grp.appendChild(opt);
+    });
+    sel.appendChild(grp);
+  });
+  if(current) sel.value=current;
 }
 
-function renderResList(){
-  const q = document.getElementById('res-search').value.toLowerCase().trim();
-  const filtered = !q ? [] : items.filter(i=>i.ref.toLowerCase().includes(q)).slice(0,6);
-  document.getElementById('res-list').innerHTML = filtered.map(i=>`
-    <div class="filter-chip" style="margin-bottom:4px" onclick="selectResItem('${i.ref.replace(/'/g,"\\'")}')">
-      ${i.ref} <span style="color:var(--text-muted)">(${i.qty} dispo)</span>
-    </div>`).join('');
-}
-let selectedResItem = null;
-function selectResItem(ref){
-  selectedResItem=ref;
-  document.getElementById('res-search').value=ref;
-  document.getElementById('res-list').innerHTML='';
-  showToast('Article sélectionné : '+ref);
-}
-function addReservation(){
-  const ref = selectedResItem||document.getElementById('res-search').value.trim();
-  const date = document.getElementById('res-date').value;
+function addReservation(type){
+  const name=document.getElementById('res-name').value.trim();
+  const ref=document.getElementById('res-select').value;
+  const date=document.getElementById('res-date').value;
+  if(!name){ showToast('Veuillez saisir le nom de la mariée.'); return; }
   if(!ref||!date){ showToast('Référence et date obligatoires.'); return; }
   const item=items.find(i=>i.ref.toLowerCase()===ref.toLowerCase());
   if(!item){ showToast('Article introuvable : '+ref); return; }
-  if(item.reservations.includes(date)){ showToast('Déjà réservé pour cette date.'); return; }
-  item.reservations.push(date);
+  if(type==='confirmed'){
+    if(item.reservations.includes(date)){ showToast('Déjà réservé pour cette date.'); return; }
+    item.reservations.push(date);
+    item.hesitations=(item.hesitations||[]).filter(h=>h.date!==date);
+  } else {
+    if((item.hesitations||[]).some(h=>h.date===date&&h.name===name)){ showToast('Déjà en hésitation.'); return; }
+    item.hesitations=item.hesitations||[];
+    item.hesitations.push({date,name});
+  }
   save();
-  selectedResItem=null;
-  document.getElementById('res-search').value='';
-  document.getElementById('res-date').value='';
-  showToast('✓ Réservation ajoutée : '+ref+' — '+formatDate(date));
+  document.getElementById('res-name').value=''; document.getElementById('res-select').value=''; document.getElementById('res-date').value='';
+  updateHesitDot(); renderHesitations();
+  showToast(type==='confirmed'?`✓ Réservé : ${ref}`:`💛 Hésitation ajoutée : ${ref}`);
 }
 
-// ── MODAL QUICK RESA ──────────────────────────────────────────────────────────
-let modalRef = null;
-function openModal(ref, date){
-  modalRef=ref;
+// HÉSITATIONS
+function renderHesitations(){
+  const allHesit=[];
+  items.forEach(item=>{
+    (item.hesitations||[]).forEach(h=>allHesit.push({item,date:h.date,name:h.name}));
+  });
+  const section=document.getElementById('hesit-section');
+  if(!allHesit.length){ section.style.display='none'; return; }
+  section.style.display='block';
+
+  // Group by name+date
+  const groups={};
+  allHesit.forEach(({item,date,name})=>{
+    const key=name+'__'+date;
+    if(!groups[key]) groups[key]={name,date,items:[]};
+    groups[key].items.push(item);
+  });
+
+  document.getElementById('hesit-list').innerHTML=Object.entries(groups).map(([key,g])=>`
+    <div class="hesit-group">
+      <div class="hesit-group-header">
+        <span class="hesit-group-name">💛 ${g.name}</span>
+        <span class="hesit-group-date">Mariage le ${formatDate(g.date)}</span>
+      </div>
+      ${g.items.map(item=>`
+        <div class="hesit-row">
+          <div class="hesit-row-info">
+            <div class="hesit-row-ref">${item.ref}</div>
+            <div class="hesit-row-cat">${CAT_ICONS[item.cat]||''} ${item.cat}${item.taille?' · T'+item.taille:''}</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button class="btn-confirm-green" onclick="confirmHesitation('${esc(item.ref)}','${g.date}','${esc(g.name)}')">✓ Confirmer</button>
+            <button class="btn-remove-hesit" onclick="removeHesitFromGestion('${esc(item.ref)}','${g.date}','${esc(g.name)}')">✕</button>
+          </div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+function confirmHesitation(ref, date, name){
+  const item=items.find(i=>i.ref===ref);
+  if(!item) return;
+  // Confirm this one
+  if(!item.reservations.includes(date)) item.reservations.push(date);
+  item.hesitations=(item.hesitations||[]).filter(h=>!(h.date===date&&h.name===name));
+  // Remove all OTHER hesitations for same name+date
+  items.forEach(other=>{
+    if(other.ref===ref) return;
+    other.hesitations=(other.hesitations||[]).filter(h=>!(h.date===date&&h.name===name));
+  });
+  save(); renderHesitations(); updateHesitDot();
+  showToast(`✓ ${ref} confirmé pour ${name} — autres hésitations libérées`);
+}
+
+function removeHesitFromGestion(ref, date, name){
+  const item=items.find(i=>i.ref===ref);
+  if(!item) return;
+  item.hesitations=(item.hesitations||[]).filter(h=>!(h.date===date&&h.name===name));
+  save(); renderHesitations(); updateHesitDot(); showToast('Hésitation retirée');
+}
+
+// ── MODAL QUICK ───────────────────────────────────────────────────────────────
+let modalRef=null, modalType=null;
+function openModal(ref,date,type){
+  modalRef=ref; modalType=type;
+  document.getElementById('modal-title').textContent=type==='hesit'?'Mettre en hésitation':'Réserver';
   document.getElementById('modal-ref').textContent=ref;
   document.getElementById('modal-date').value=date;
+  document.getElementById('modal-name').value='';
   document.getElementById('modal').classList.add('open');
 }
 function closeModal(){ document.getElementById('modal').classList.remove('open'); modalRef=null; }
-function confirmModal(){
+function confirmModal(type){
   const date=document.getElementById('modal-date').value;
+  const name=document.getElementById('modal-name').value.trim();
   if(!date||!modalRef){ closeModal(); return; }
+  if(!name){ showToast('Veuillez saisir le nom de la mariée.'); return; }
   const item=items.find(i=>i.ref===modalRef);
-  if(item && !item.reservations.includes(date)){
-    item.reservations.push(date); save();
-    showToast('✓ Réservé : '+modalRef+' — '+formatDate(date));
-    renderDispoList();
+  if(!item){ closeModal(); return; }
+  if(type==='confirmed'){
+    if(!item.reservations.includes(date)) item.reservations.push(date);
+    item.hesitations=(item.hesitations||[]).filter(h=>!(h.date===date&&h.name===name));
+  } else {
+    item.hesitations=item.hesitations||[];
+    if(!item.hesitations.some(h=>h.date===date&&h.name===name))
+      item.hesitations.push({date,name});
   }
+  save(); renderDispoList(); updateHesitDot(); renderHesitations();
+  showToast(type==='confirmed'?`✓ Réservé : ${modalRef}`:`💛 Hésitation : ${modalRef}`);
   closeModal();
 }
 
-// ── INITIAL RENDER ──────────────────────────────────────────────────────────────
+// ── START ────────────────────────────────────────────────────────────────────
 checkDate();
+updateHesitDot();
+populateResSelect();
 </script>
 </body>
 </html>
