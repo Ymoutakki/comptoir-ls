@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="L&S Boutique">
+<title>Le comptoir de la mariée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose: #C4748A;
+  --rose-light: #F5E8EC;
+  --rose-pale: #FDF6F8;
+  --plum: #6B2D5E;
+  --plum-light: #F0E0EE;
+  --gold: #B8924A;
+  --gold-light: #FAF3E8;
+  --text: #2A1A24;
+  --text-muted: #8A7080;
+  --border: #E8D8DF;
+  --white: #FFFFFF;
+  --green: #3A7D5A;
+  --green-light: #E8F5EE;
+  --red: #C44040;
+  --red-light: #FDEAEA;
+  --orange: #C07030;
+  --orange-light: #FDF0E4;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+body { font-family:'DM Sans',sans-serif; background:var(--rose-pale); color:var(--text); min-height:100vh; }
+
+/* HEADER */
+.header { background:var(--white); border-bottom:1px solid var(--border); padding:0 16px; position:sticky; top:0; z-index:100; }
+.header-inner { max-width:600px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:56px; }
+.logo { font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:600; color:var(--plum); letter-spacing:0.02em; line-height:1.2; }
+.logo span { display:block; font-size:11px; font-weight:400; color:var(--text-muted); letter-spacing:0.05em; text-transform:uppercase; }
+.header-badge { background:var(--rose-light); color:var(--rose); font-size:11px; font-weight:500; padding:4px 10px; border-radius:20px; }
+
+/* NAV TABS */
+.nav { background:var(--white); border-bottom:1px solid var(--border); position:sticky; top:56px; z-index:99; }
+.nav-inner { max-width:600px; margin:0 auto; display:flex; }
+.tab { flex:1; padding:12px 4px; font-size:13px; font-weight:500; color:var(--text-muted); text-align:center; cursor:pointer; border-bottom:2px solid transparent; transition:all .2s; user-select:none; }
+.tab.active { color:var(--plum); border-bottom-color:var(--plum); }
+
+/* MAIN */
+.main { max-width:600px; margin:0 auto; padding:16px; }
+
+/* VIEW */
+.view { display:none; }
+.view.active { display:block; }
+
+/* DISPO CHECK */
+.date-card { background:var(--white); border-radius:16px; border:1px solid var(--border); padding:20px; margin-bottom:16px; }
+.date-card h2 { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--plum); margin-bottom:4px; }
+.date-card p { font-size:13px; color:var(--text-muted); margin-bottom:16px; }
+.date-input-wrap { display:flex; gap:8px; align-items:center; }
+.date-input-wrap input[type=date] { flex:1; border:1px solid var(--border); border-radius:10px; padding:10px 14px; font-size:15px; font-family:'DM Sans',sans-serif; color:var(--text); background:var(--white); outline:none; }
+.date-input-wrap input[type=date]:focus { border-color:var(--rose); }
+.btn-check { background:var(--plum); color:white; border:none; border-radius:10px; padding:10px 20px; font-size:14px; font-weight:500; cursor:pointer; white-space:nowrap; }
+.btn-check:active { opacity:.85; transform:scale(.98); }
+
+/* STATS ROW */
+.stats-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:16px; }
+.stat-card { background:var(--white); border-radius:12px; border:1px solid var(--border); padding:12px; text-align:center; }
+.stat-card .stat-num { font-size:24px; font-weight:500; line-height:1; margin-bottom:2px; }
+.stat-card .stat-label { font-size:11px; color:var(--text-muted); }
+.stat-dispo .stat-num { color:var(--green); }
+.stat-resa .stat-num { color:var(--red); }
+.stat-total .stat-num { color:var(--plum); }
+
+/* RESULTS */
+.results-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.results-header h3 { font-size:14px; font-weight:500; color:var(--text-muted); }
+.filter-bar { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+.filter-chip { font-size:12px; padding:5px 12px; border-radius:20px; border:1px solid var(--border); background:var(--white); color:var(--text-muted); cursor:pointer; transition:all .15s; user-select:none; }
+.filter-chip.active { background:var(--plum); color:white; border-color:var(--plum); }
+
+/* ITEM CARD */
+.item-card { background:var(--white); border-radius:12px; border:1px solid var(--border); padding:14px 16px; margin-bottom:8px; display:flex; align-items:center; gap:12px; }
+.item-card.unavailable { opacity:.6; }
+.item-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.dot-dispo { background:var(--green); }
+.dot-resa { background:var(--red); }
+.dot-low { background:var(--orange); }
+.item-info { flex:1; min-width:0; }
+.item-ref { font-size:14px; font-weight:500; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.item-cat { font-size:11px; color:var(--text-muted); margin-top:2px; }
+.item-status { text-align:right; flex-shrink:0; }
+.badge { font-size:11px; font-weight:500; padding:4px 10px; border-radius:20px; display:inline-block; }
+.badge-dispo { background:var(--green-light); color:var(--green); }
+.badge-resa { background:var(--red-light); color:var(--red); }
+.badge-low { background:var(--orange-light); color:var(--orange); }
+.item-qty { font-size:11px; color:var(--text-muted); margin-top:3px; }
+
+/* CATALOGUE */
+.search-wrap { position:relative; margin-bottom:12px; }
+.search-wrap input { width:100%; border:1px solid var(--border); border-radius:10px; padding:10px 14px 10px 38px; font-size:14px; font-family:'DM Sans',sans-serif; color:var(--text); background:var(--white); outline:none; }
+.search-wrap input:focus { border-color:var(--rose); }
+.search-icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:16px; pointer-events:none; }
+.cat-group { margin-bottom:20px; }
+.cat-title { font-size:12px; font-weight:500; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted); margin-bottom:8px; padding:0 2px; }
+
+/* GESTION (add/edit) */
+.form-card { background:var(--white); border-radius:16px; border:1px solid var(--border); padding:20px; margin-bottom:16px; }
+.form-card h2 { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--plum); margin-bottom:16px; }
+.form-group { margin-bottom:14px; }
+.form-group label { display:block; font-size:12px; font-weight:500; color:var(--text-muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:.05em; }
+.form-group input, .form-group select, .form-group textarea { width:100%; border:1px solid var(--border); border-radius:10px; padding:10px 14px; font-size:14px; font-family:'DM Sans',sans-serif; color:var(--text); background:var(--white); outline:none; }
+.form-group input:focus, .form-group select:focus { border-color:var(--rose); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.btn-add { width:100%; background:var(--plum); color:white; border:none; border-radius:10px; padding:13px; font-size:14px; font-weight:500; cursor:pointer; margin-top:4px; }
+.btn-add:active { opacity:.85; }
+.btn-secondary { width:100%; background:var(--white); color:var(--plum); border:1px solid var(--plum); border-radius:10px; padding:11px; font-size:14px; font-weight:500; cursor:pointer; margin-top:8px; }
+
+/* RESA actions on item card */
+.btn-resa { font-size:11px; padding:4px 8px; border-radius:6px; border:1px solid var(--border); background:var(--white); color:var(--text-muted); cursor:pointer; margin-top:4px; }
+.btn-resa:active { background:var(--rose-light); }
+
+/* MODAL */
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:200; align-items:flex-end; justify-content:center; }
+.modal-overlay.open { display:flex; }
+.modal { background:var(--white); border-radius:20px 20px 0 0; padding:24px 20px 36px; width:100%; max-width:600px; }
+.modal h3 { font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--plum); margin-bottom:4px; }
+.modal p { font-size:13px; color:var(--text-muted); margin-bottom:16px; }
+.modal-ref { font-weight:500; color:var(--text); }
+.modal-actions { display:flex; gap:8px; margin-top:8px; }
+.modal-actions button { flex:1; padding:12px; border-radius:10px; font-size:14px; font-weight:500; cursor:pointer; }
+.btn-confirm { background:var(--plum); color:white; border:none; }
+.btn-cancel { background:var(--white); color:var(--text-muted); border:1px solid var(--border); }
+
+/* EMPTY */
+.empty { text-align:center; padding:40px 20px; color:var(--text-muted); }
+.empty .icon { font-size:36px; margin-bottom:8px; }
+.empty p { font-size:14px; }
+
+/* Toast */
+.toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--text); color:white; padding:10px 20px; border-radius:10px; font-size:13px; z-index:300; opacity:0; transition:opacity .3s; pointer-events:none; white-space:nowrap; }
+.toast.show { opacity:1; }
+
+@media(min-width:600px){ .main{padding:20px 24px;} }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">Le comptoir de la mariée <span>by L&amp;S · Casablanca</span></div>
+    <div class="header-badge" id="today-badge"></div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="nav-inner">
+    <div class="tab active" onclick="switchTab('dispo')">Disponibilités</div>
+    <div class="tab" onclick="switchTab('catalogue')">Catalogue</div>
+    <div class="tab" onclick="switchTab('gestion')">Gestion</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ═══ TAB 1 : DISPONIBILITÉS ═══ -->
+  <div class="view active" id="view-dispo">
+    <div class="date-card">
+      <h2>Vérifier les disponibilités</h2>
+      <p>Entrez la date du rendez-vous essayage pour voir les articles disponibles.</p>
+      <div class="date-input-wrap">
+        <input type="date" id="check-date" oninput="checkDate()">
+        <button class="btn-check" onclick="checkDate()">Vérifier</button>
+      </div>
+    </div>
+
+    <div id="dispo-stats" style="display:none">
+      <div class="stats-row">
+        <div class="stat-card stat-dispo"><div class="stat-num" id="cnt-dispo">0</div><div class="stat-label">Disponibles</div></div>
+        <div class="stat-card stat-resa"><div class="stat-num" id="cnt-resa">0</div><div class="stat-label">Réservés</div></div>
+        <div class="stat-card stat-total"><div class="stat-num" id="cnt-total">0</div><div class="stat-label">Total</div></div>
+      </div>
+      <div class="filter-bar" id="dispo-filters"></div>
+      <div class="results-header">
+        <h3 id="dispo-subtitle">Tous les articles</h3>
+        <label style="font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:4px;">
+          <input type="checkbox" id="show-resa" onchange="renderDispoList()" style="accent-color:var(--plum)"> Afficher réservés
+        </label>
+      </div>
+      <div id="dispo-list"></div>
+    </div>
+    <div id="dispo-empty" class="empty" style="display:none">
+      <div class="icon">🌸</div>
+      <p>Aucun article trouvé pour cette sélection.</p>
+    </div>
+  </div>
+
+  <!-- ═══ TAB 2 : CATALOGUE ═══ -->
+  <div class="view" id="view-catalogue">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Rechercher une référence…" oninput="renderCatalogue()">
+    </div>
+    <div class="filter-bar" id="cat-filters"></div>
+    <div id="catalogue-list"></div>
+  </div>
+
+  <!-- ═══ TAB 3 : GESTION ═══ -->
+  <div class="view" id="view-gestion">
+    <div class="form-card">
+      <h2>Ajouter un article</h2>
+      <div class="form-group">
+        <label>Référence *</label>
+        <input type="text" id="g-ref" placeholder="ex: S10220 T38">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Catégorie *</label>
+          <select id="g-cat">
+            <option>Robes</option><option>Voiles</option><option>Coiffes</option>
+            <option>Broches</option><option>Gants & Manches</option><option>Boleros</option>
+            <option>Accessoires</option><option>Bijoux</option><option>Hijabs</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantité dispo</label>
+          <input type="number" id="g-qty" value="1" min="0">
+        </div>
+      </div>
+      <button class="btn-add" onclick="addItem()">+ Ajouter au catalogue</button>
+    </div>
+
+    <div class="form-card">
+      <h2>Modifier une quantité</h2>
+      <div class="form-group">
+        <label>Rechercher l'article</label>
+        <input type="text" id="edit-search" placeholder="Référence…" oninput="renderEditList()">
+      </div>
+      <div id="edit-list"></div>
+    </div>
+
+    <div class="form-card">
+      <h2>Ajouter une réservation</h2>
+      <div class="form-group">
+        <label>Article *</label>
+        <input type="text" id="res-search" placeholder="Référence…" oninput="renderResList()">
+        <div id="res-list" style="margin-top:6px;"></div>
+      </div>
+      <div class="form-group">
+        <label>Date du mariage *</label>
+        <input type="date" id="res-date">
+      </div>
+      <button class="btn-add" onclick="addReservation()">Confirmer la réservation</button>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- MODAL CONFIRM RESA -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3>Ajouter une réservation</h3>
+    <p>Article : <span class="modal-ref" id="modal-ref"></span></p>
+    <div class="form-group">
+      <label>Date du mariage</label>
+      <input type="date" id="modal-date">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-confirm" onclick="confirmModal()">Confirmer</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const INITIAL_DATA = [{"ref": "CL2124 T36", "qty": 5, "cat": "Robes", "reservations": ["2025-05-07", "2025-05-08", "2025-05-09", "2025-05-14", "2025-06-26", "2025-06-30", "2025-10-02", "2025-10-04", "2025-10-05", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-23", "2026-04-25", "2026-08-06", "2026-08-08", "2026-08-09"]}, {"ref": "CL2124 T40", "qty": 2, "cat": "Robes", "reservations": ["2026-01-08", "2026-01-09", "2026-01-10", "2026-04-16", "2026-04-17", "2026-04-18", "2026-07-16"]}, {"ref": "CL2128", "qty": 4, "cat": "Robes", "reservations": ["2025-01-30", "2025-02-01", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-15", "2025-12-12", "2025-12-13", "2026-04-30", "2026-05-02"]}, {"ref": "SB3169", "qty": 1, "cat": "Robes", "reservations": ["2025-08-18", "2025-08-20", "2025-08-21", "2025-08-22"]}, {"ref": "S10148", "qty": 4, "cat": "Robes", "reservations": ["2025-05-21", "2025-05-22", "2025-05-23", "2025-05-24", "2025-05-26", "2025-05-27", "2025-05-28", "2025-06-05", "2025-06-07", "2025-06-09", "2025-07-16", "2025-07-17", "2025-07-18", "2025-07-19", "2025-07-20", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04"]}, {"ref": "S10055", "qty": 2, "cat": "Robes", "reservations": ["2025-06-26", "2025-06-27", "2025-06-28", "2025-06-29", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28"]}, {"ref": "S10147", "qty": 5, "cat": "Robes", "reservations": ["2025-04-24", "2025-04-25", "2025-05-30", "2025-05-31", "2025-06-01", "2025-06-03", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-25", "2025-09-26", "2025-09-27", "2025-11-28", "2025-11-29", "2025-11-30", "2026-04-16", "2026-04-17", "2026-04-18"]}, {"ref": "CL2089 T36", "qty": 11, "cat": "Robes", "reservations": ["2025-04-16", "2025-04-17", "2025-04-18", "2025-04-19", "2025-04-20", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-06", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-13", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-27", "2025-05-28", "2025-07-03", "2025-07-04", "2025-07-06", "2025-08-01", "2025-08-02", "2025-08-03", "2025-09-18", "2025-09-20", "2025-09-21", "2025-10-08", "2025-10-09", "2025-10-11", "2025-10-28", "2025-10-29", "2026-01-23", "2026-01-25", "2026-05-08", "2026-05-10", "2026-05-11"]}, {"ref": "S10155", "qty": 3, "cat": "Robes", "reservations": ["2025-05-09", "2025-05-10", "2025-05-11", "2025-05-13", "2025-06-12", "2025-06-13", "2025-12-16", "2025-12-17", "2025-12-18", "2025-12-20", "2025-12-21", "2025-12-22", "2026-09-18", "2026-09-20", "2026-09-21"]}, {"ref": "s10158 T40", "qty": 6, "cat": "Robes", "reservations": ["2025-05-09", "2025-05-10", "2025-05-11", "2025-05-13", "2025-05-14", "2025-05-22", "2025-05-23", "2025-05-25", "2025-05-27", "2025-06-27", "2025-06-28", "2025-06-30", "2025-07-24", "2025-07-25", "2025-08-31", "2025-09-01", "2025-10-02", "2025-10-03", "2025-10-04", "2025-10-05", "2025-12-26", "2025-12-27", "2025-12-28", "2026-04-09", "2026-04-10", "2026-04-17", "2026-04-18"]}, {"ref": "s10158 T38", "qty": 0, "cat": "Robes", "reservations": ["2026-05-01"]}, {"ref": "s10032", "qty": 0, "cat": "Robes", "reservations": []}, {"ref": "cl2097 T38", "qty": 1, "cat": "Robes", "reservations": ["2025-04-03", "2025-04-04"]}, {"ref": "cl2091", "qty": 1, "cat": "Robes", "reservations": ["2026-10-22", "2026-10-24", "2026-10-25"]}, {"ref": "cl2100", "qty": 1, "cat": "Robes", "reservations": ["2026-06-26", "2026-06-27", "2026-06-29"]}, {"ref": "cl2097 T46", "qty": 1, "cat": "Robes", "reservations": ["2025-07-09", "2025-07-10", "2025-07-11", "2025-07-13"]}, {"ref": "S10173 T44", "qty": 9, "cat": "Robes", "reservations": ["2025-05-22", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-27", "2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-08-29", "2025-08-30", "2025-08-31", "2025-09-01", "2025-10-16", "2025-10-18", "2025-10-29", "2025-11-01", "2025-11-04", "2025-12-05", "2025-12-06", "2025-12-07", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-26", "2026-06-28", "2026-06-29", "2026-07-02", "2026-07-04", "2026-07-05"]}, {"ref": "S10173 T40", "qty": 11, "cat": "Robes", "reservations": ["2025-10-29", "2025-11-07", "2025-11-08", "2025-11-09", "2025-11-14", "2025-11-15", "2025-11-16", "2025-11-20", "2025-11-21", "2025-11-22", "2025-12-19", "2025-12-20", "2025-12-22", "2026-03-27", "2026-03-28", "2026-03-29", "2026-04-02", "2026-04-04", "2026-04-05", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-05-25", "2026-05-27", "2026-06-04", "2026-06-06", "2026-06-07", "2026-06-08", "2026-09-25", "2026-09-27", "2026-09-28", "2026-09-29"]}, {"ref": "kwelan T40", "qty": 6, "cat": "Robes", "reservations": ["2025-04-03", "2025-04-04", "2025-04-10", "2025-07-02", "2025-07-03", "2025-07-04", "2025-07-05", "2025-07-17", "2025-08-02", "2025-08-22", "2025-09-09", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2026-04-17", "2026-04-23", "2026-04-25", "2026-04-27", "2026-05-19", "2026-05-22"]}, {"ref": "kwelan T36", "qty": 5, "cat": "Robes", "reservations": ["2025-10-02", "2025-10-03", "2025-10-04", "2025-10-09", "2025-10-10", "2025-10-11", "2025-12-19", "2025-12-20", "2025-12-27", "2025-12-28", "2025-12-29", "2026-04-17", "2026-07-27", "2026-07-28"]}, {"ref": "S10165", "qty": 3, "cat": "Robes", "reservations": ["2025-12-19", "2025-12-20", "2025-12-21", "2026-04-15", "2026-04-17", "2026-05-07", "2026-05-09", "2026-05-10"]}, {"ref": "Kate T38", "qty": 1, "cat": "Robes", "reservations": ["2026-04-02", "2026-04-04"]}, {"ref": "Kate T42", "qty": 0, "cat": "Robes", "reservations": []}, {"ref": "CL2089 T42", "qty": 3, "cat": "Robes", "reservations": ["2025-07-10", "2025-07-11", "2025-07-12", "2025-07-13", "2025-09-05", "2025-09-06", "2025-09-18", "2025-09-20", "2025-11-15", "2026-03-25", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30"]}, {"ref": "SB3153 T34", "qty": 1, "cat": "Robes", "reservations": ["2025-06-24", "2025-06-25", "2025-06-28", "2025-06-29"]}, {"ref": "S10135 T42", "qty": 1, "cat": "Robes", "reservations": ["2025-09-03", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-09"]}, {"ref": "cl2099 T34", "qty": 2, "cat": "Robes", "reservations": ["2025-06-27", "2025-06-28", "2025-06-29", "2026-01-08", "2026-01-10", "2026-01-11"]}, {"ref": "cl2099 T42", "qty": 1, "cat": "Robes", "reservations": ["2026-03-27", "2026-03-29"]}, {"ref": "s10135 T38", "qty": 8, "cat": "Robes", "reservations": ["2025-08-21", "2025-08-22", "2025-08-23", "2025-09-06", "2025-09-07", "2025-09-12", "2025-09-13", "2025-09-14", "2025-10-09", "2025-10-10", "2025-10-11", "2025-11-14", "2025-11-16", "2025-11-17", "2026-01-15", "2026-01-17", "2026-01-18", "2026-03-29", "2026-03-30", "2026-03-31", "2026-04-30", "2026-05-01", "2026-05-02", "2026-05-03", "2026-06-12", "2026-06-13", "2026-06-14", "2026-09-11", "2026-09-13"]}, {"ref": "s10167", "qty": 0, "cat": "Robes", "reservations": []}, {"ref": "s10184", "qty": 2, "cat": "Robes", "reservations": ["2025-10-29", "2025-10-31", "2026-09-04", "2026-09-05", "2026-09-06"]}, {"ref": "sb3193", "qty": 1, "cat": "Robes", "reservations": ["2026-01-08", "2026-01-10", "2026-01-11", "2026-04-09", "2026-07-04"]}, {"ref": "S10211", "qty": 1, "cat": "Robes", "reservations": ["2026-05-07", "2026-05-09", "2026-05-10", "2026-07-09", "2026-07-11"]}, {"ref": "Nelly", "qty": 6, "cat": "Robes", "reservations": ["2024-12-13", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-13", "2025-06-24", "2025-06-27", "2025-06-28", "2025-06-29", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-16", "2025-10-17", "2025-10-18", "2025-10-19", "2026-03-18", "2026-03-20", "2026-03-21", "2026-03-22"]}, {"ref": "Victoria", "qty": 0, "cat": "Robes", "reservations": ["2025-06-29"]}, {"ref": "vienna", "qty": 1, "cat": "Robes", "reservations": ["2025-07-01", "2025-07-02", "2025-07-03"]}, {"ref": "briana", "qty": 2, "cat": "Robes", "reservations": ["2025-06-15", "2025-06-18", "2025-06-19", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-23", "2025-09-26", "2025-11-22", "2026-08-07", "2026-08-08"]}, {"ref": "BELLA", "qty": 9, "cat": "Robes", "reservations": ["2025-04-04", "2025-04-05", "2025-04-06", "2025-04-29", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-08", "2025-05-09", "2025-05-11", "2025-05-13", "2025-09-05", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-18", "2025-09-19", "2025-09-20", "2025-10-09", "2025-10-11", "2025-10-12", "2025-11-28", "2025-11-29", "2025-11-30", "2026-07-30", "2026-07-31", "2026-08-01"]}, {"ref": "2615", "qty": 4, "cat": "Robes", "reservations": ["2024-12-20", "2025-06-22", "2025-06-24", "2025-06-25", "2025-06-27", "2025-06-29", "2025-09-04", "2025-09-05", "2025-09-06", "2025-09-22", "2025-09-25", "2025-09-26", "2025-09-28"]}, {"ref": "VALERIE", "qty": 7, "cat": "Robes", "reservations": ["2025-02-06", "2025-02-07", "2025-05-09", "2025-05-10", "2025-05-13", "2025-05-14", "2025-06-27", "2025-06-28", "2025-06-29", "2025-08-15", "2025-08-16", "2025-08-17", "2025-09-03", "2025-09-06", "2025-09-07", "2025-09-09", "2025-12-19", "2025-12-22", "2026-03-27", "2026-03-28", "2026-06-12", "2026-06-13"]}, {"ref": "MINEL", "qty": 5, "cat": "Robes", "reservations": ["2025-07-20", "2025-07-24", "2025-07-25", "2025-07-26", "2025-07-27", "2025-07-31", "2025-08-01", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-20", "2025-08-21", "2025-08-22", "2025-08-23", "2025-08-24", "2025-08-25", "2025-09-25", "2025-09-26", "2025-09-27", "2025-09-28", "2025-12-19", "2025-12-21", "2025-12-22", "2025-12-23", "2025-12-24", "2026-03-27", "2026-03-29", "2026-07-17"]}, {"ref": "ZUHAL", "qty": 5, "cat": "Robes", "reservations": ["2025-05-05", "2025-05-08", "2025-05-09", "2025-05-11", "2025-05-13", "2025-05-22", "2025-05-23", "2025-05-26", "2025-05-27", "2025-07-24", "2025-07-25", "2025-07-26", "2025-10-06", "2025-10-09", "2025-12-12", "2025-12-13"]}, {"ref": "MARLA", "qty": 0, "cat": "Robes", "reservations": []}, {"ref": "3197", "qty": 1, "cat": "Robes", "reservations": ["2025-09-19", "2025-09-20", "2025-09-21"]}, {"ref": "DEA", "qty": 0, "cat": "Robes", "reservations": []}, {"ref": "hijab 36", "qty": 0, "cat": "Hijabs", "reservations": []}, {"ref": "hijab 38", "qty": 1, "cat": "Hijabs", "reservations": ["2026-04-08", "2026-04-10"]}, {"ref": "voile kobeisy", "qty": 0, "cat": "Voiles", "reservations": ["2025-06-20", "2025-06-21", "2025-06-22", "2025-10-29"]}, {"ref": "voile long brodé cathedral(S371)", "qty": 3, "cat": "Voiles", "reservations": ["2025-04-17", "2025-04-19", "2025-05-15", "2025-05-16", "2025-05-30", "2025-05-31", "2025-09-06", "2025-09-13", "2025-09-19", "2025-10-03", "2026-01-10", "2026-04-17", "2026-05-09", "2026-09-06", "2026-09-25", "2026-09-27"]}, {"ref": "voie long brodé (S701)", "qty": 2, "cat": "Voiles", "reservations": ["2025-04-25", "2025-05-23", "2025-06-28", "2025-06-29", "2025-07-12", "2025-08-20", "2025-09-02", "2025-09-03", "2025-09-04", "2025-09-12", "2025-09-21", "2025-10-09", "2025-10-31", "2026-01-09", "2026-01-10", "2026-03-29", "2026-04-04", "2026-06-26", "2026-06-27"]}, {"ref": "voile long perlé (S19-300)", "qty": 3, "cat": "Voiles", "reservations": ["2025-05-01", "2025-05-02", "2025-05-09", "2025-05-10", "2025-05-23", "2025-05-25", "2025-06-12", "2025-06-13", "2025-07-04", "2025-07-11", "2025-08-02", "2025-10-18", "2025-10-19", "2025-11-29", "2025-12-06", "2025-12-13", "2025-12-19", "2026-06-05"]}, {"ref": "voile long simple (S43-280) x2", "qty": 6, "cat": "Voiles", "reservations": ["2025-02-06", "2025-02-07", "2025-04-03", "2025-04-04", "2025-04-05", "2025-04-06", "2025-04-10", "2025-04-27", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-22", "2025-05-24", "2025-05-25", "2025-05-26", "2025-05-30", "2025-05-31", "2025-06-08", "2025-06-20", "2025-06-21", "2025-06-22", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-12", "2025-07-17", "2025-07-25", "2025-07-26", "2025-08-02", "2025-08-03", "2025-08-15", "2025-08-16", "2025-09-06", "2025-09-07", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-25", "2025-09-27", "2025-10-03", "2025-10-10", "2025-11-16", "2025-12-19", "2025-12-20", "2026-01-25", "2026-03-20", "2026-04-09", "2026-04-24", "2026-05-22", "2026-06-12", "2026-06-27", "2026-07-31", "2026-09-20"]}, {"ref": "voile long simple broderie X2", "qty": 0, "cat": "Voiles", "reservations": ["2025-05-08", "2025-05-09", "2025-05-10", "2025-05-11", "2025-05-12", "2025-06-28", "2025-06-29", "2025-07-05", "2025-08-29", "2025-09-06", "2025-09-12", "2025-09-13", "2025-09-14", "2025-09-19", "2025-09-27", "2025-10-03", "2025-10-10", "2025-10-11", "2025-10-18", "2025-10-31", "2025-11-08", "2025-11-15", "2025-11-21", "2025-11-29", "2025-11-30", "2025-12-19", "2025-12-20", "2025-12-28", "2026-03-28", "2026-03-29", "2026-05-01", "2026-10-24"]}, {"ref": "voile espagnol", "qty": 2, "cat": "Voiles", "reservations": ["2025-05-08", "2025-05-10", "2025-05-24", "2025-06-19", "2025-06-21", "2025-06-22", "2025-06-26", "2025-06-28", "2025-07-25", "2025-08-23", "2025-09-12", "2025-09-20", "2025-09-26", "2025-10-04", "2025-10-18", "2025-12-13", "2025-12-20", "2025-12-27", "2026-03-28", "2026-04-25", "2026-05-02", "2026-05-09", "2026-05-27", "2026-06-13", "2026-07-17", "2026-08-08"]}, {"ref": "voile s10135", "qty": 0, "cat": "Voiles", "reservations": ["2025-09-04", "2026-01-17", "2026-03-28", "2026-05-01", "2026-09-13"]}, {"ref": "voile double simple satin", "qty": 0, "cat": "Voiles", "reservations": ["2025-09-19", "2025-12-19", "2026-04-17"]}, {"ref": "voile double brode vintage", "qty": 0, "cat": "Voiles", "reservations": ["2026-03-26", "2026-06-27", "2026-07-28"]}, {"ref": "voile brodé vintage 2026", "qty": 0, "cat": "Voiles", "reservations": ["2026-04-03", "2026-04-10", "2026-05-08", "2026-06-13", "2026-07-04", "2026-07-09", "2026-07-11"]}, {"ref": "voile mi long perlé (S19-120)", "qty": 0, "cat": "Voiles", "reservations": []}, {"ref": "voile mi long simple (S43-120)", "qty": 0, "cat": "Voiles", "reservations": []}, {"ref": "voile mi long brillant (S47-120)", "qty": 1, "cat": "Voiles", "reservations": ["2025-01-30"]}, {"ref": "voile simple court (S145-075)", "qty": 0, "cat": "Voiles", "reservations": []}, {"ref": "voile court perlé extremités (S444-075)", "qty": 0, "cat": "Voiles", "reservations": ["2025-11-01"]}, {"ref": "voile court perlé (S220-080)", "qty": 0, "cat": "Voiles", "reservations": []}, {"ref": "voile hijab perlé", "qty": 0, "cat": "Voiles", "reservations": ["2026-04-09", "2026-06-18", "2026-06-19"]}, {"ref": "voile hijab fleurs", "qty": 0, "cat": "Voiles", "reservations": []}, {"ref": "echarpe ras de cou X2", "qty": 1, "cat": "Boleros", "reservations": ["2026-01-25", "2026-03-26", "2026-04-03", "2026-04-04", "2026-04-17", "2026-04-18", "2026-04-25", "2026-09-25", "2026-09-27"]}, {"ref": "cape brodée", "qty": 0, "cat": "Boleros", "reservations": ["2026-04-17", "2026-06-06", "2026-08-08"]}, {"ref": "diadème bandeau petit (BB-675)", "qty": 2, "cat": "Coiffes", "reservations": ["2025-02-06", "2025-02-07", "2025-05-09", "2025-05-10", "2025-06-22", "2025-06-28", "2025-10-09", "2025-11-29", "2025-12-06", "2025-12-19", "2026-03-20", "2026-04-25"]}, {"ref": "diadème bandeau grand (BB-7620)", "qty": 0, "cat": "Coiffes", "reservations": []}, {"ref": "diadème  meghan (BB-610)", "qty": 0, "cat": "Coiffes", "reservations": []}, {"ref": "diademe turque grand (BB-656)", "qty": 2, "cat": "Coiffes", "reservations": ["2025-04-03", "2025-04-04", "2025-05-09", "2025-09-02", "2025-09-03", "2025-09-04", "2025-09-19"]}, {"ref": "diadème turque petit (BB-651) X3", "qty": 6, "cat": "Coiffes", "reservations": ["2024-12-20", "2025-01-30", "2025-04-10", "2025-04-25", "2025-05-08", "2025-05-09", "2025-05-10", "2025-05-24", "2025-05-25", "2025-05-26", "2025-06-08", "2025-06-12", "2025-06-13", "2025-06-24", "2025-06-25", "2025-06-27", "2025-06-28", "2025-07-05", "2025-07-12", "2025-07-25", "2025-08-16", "2025-08-17", "2025-08-21", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-13", "2025-09-14", "2025-09-15", "2025-09-20", "2025-09-21", "2025-09-22", "2025-10-04", "2025-10-10", "2025-10-11", "2025-10-12", "2025-11-08", "2025-11-15", "2025-11-21", "2025-11-29", "2025-12-13", "2025-12-20", "2026-03-28", "2026-04-09", "2026-06-12", "2026-06-18", "2026-06-19", "2026-06-26", "2026-06-27", "2026-09-20"]}, {"ref": "diadème princesse BB283", "qty": 0, "cat": "Coiffes", "reservations": ["2025-08-03", "2025-09-26", "2025-09-27", "2025-09-28", "2025-09-29", "2025-12-19", "2026-01-17", "2026-01-25", "2026-03-28", "2026-04-17", "2026-05-01", "2026-05-09"]}, {"ref": "diadème double arc (BB-706) X2", "qty": 2, "cat": "Coiffes", "reservations": ["2025-04-04", "2025-04-05", "2025-04-17", "2025-04-19", "2025-05-01", "2025-05-02", "2025-05-03", "2025-05-23", "2025-05-24", "2025-05-25", "2025-05-30", "2025-05-31", "2025-06-27", "2025-06-29", "2025-07-01", "2025-07-11", "2025-08-03", "2025-08-17", "2025-08-20", "2025-08-23", "2025-09-06", "2025-09-13", "2025-09-14", "2025-09-26", "2025-09-27", "2025-10-03", "2025-10-10", "2025-11-01", "2025-11-08", "2025-11-29", "2025-12-13", "2025-12-20", "2026-01-09", "2026-01-10", "2026-03-26", "2026-03-27", "2026-04-09", "2026-04-10", "2026-04-17", "2026-04-18", "2026-04-24", "2026-05-09", "2026-05-10", "2026-07-28", "2026-07-31", "2026-09-13", "2026-10-24"]}, {"ref": "diadème perlé ( BB-241)", "qty": 2, "cat": "Coiffes", "reservations": ["2025-05-01", "2025-05-02", "2025-05-23", "2025-05-25", "2026-04-03", "2026-09-06"]}, {"ref": "broche perlée (BB-233)", "qty": 0, "cat": "Broches", "reservations": ["2025-11-01"]}, {"ref": "broche fleurs (BB-7606)", "qty": 1, "cat": "Broches", "reservations": ["2025-06-12", "2025-06-13", "2025-06-28", "2025-08-03", "2025-10-18", "2025-12-28", "2026-03-29", "2026-04-17", "2026-05-08"]}, {"ref": "broche longue (BB_234)", "qty": 1, "cat": "Broches", "reservations": ["2024-12-13", "2025-04-17", "2025-04-19", "2025-05-09", "2025-09-13"]}, {"ref": "diadème tendance walima X2", "qty": 2, "cat": "Coiffes", "reservations": ["2025-05-08", "2025-05-30", "2025-05-31", "2025-06-19", "2025-06-21", "2025-06-22", "2025-06-28", "2025-06-29", "2025-07-12", "2025-07-17", "2025-07-25", "2025-08-02", "2025-08-03", "2025-08-04", "2025-08-29", "2025-09-05", "2025-09-06", "2025-09-13", "2025-09-27", "2025-10-02", "2025-10-03", "2025-10-10", "2025-11-16", "2025-12-20", "2026-01-10", "2026-03-29", "2026-04-17", "2026-05-02", "2026-05-03", "2026-06-06", "2026-06-27", "2026-08-08"]}, {"ref": "couronne walima", "qty": 0, "cat": "Coiffes", "reservations": ["2025-09-12", "2025-12-19"]}, {"ref": "broche de coté fadna", "qty": 0, "cat": "Broches", "reservations": []}, {"ref": "gants perlés (GL-76011)", "qty": 1, "cat": "Gants & Manches", "reservations": ["2025-05-01", "2025-05-02", "2025-07-04", "2025-08-02", "2025-11-29", "2026-01-09", "2026-01-10", "2026-04-17"]}, {"ref": "manches s10165", "qty": 0, "cat": "Gants & Manches", "reservations": ["2025-10-31"]}, {"ref": "gants simples satinés brillants", "qty": 0, "cat": "Gants & Manches", "reservations": []}, {"ref": "gants strass (GL-76003)", "qty": 1, "cat": "Gants & Manches", "reservations": ["2025-04-10", "2025-05-23", "2025-05-31", "2025-07-04", "2025-10-03", "2025-12-19", "2025-12-28"]}, {"ref": "gants tulle", "qty": 0, "cat": "Gants & Manches", "reservations": ["2025-12-20"]}, {"ref": "gants libanais (GL-76025)", "qty": 0, "cat": "Gants & Manches", "reservations": ["2025-05-09", "2025-06-08", "2025-09-12", "2025-09-19", "2025-10-10", "2025-11-01", "2026-03-29"]}, {"ref": "manches robe briana", "qty": 0, "cat": "Gants & Manches", "reservations": ["2026-08-08"]}, {"ref": "gants satinés mattes", "qty": 0, "cat": "Gants & Manches", "reservations": ["2026-03-28", "2026-09-06"]}, {"ref": "manches s10211", "qty": 0, "cat": "Gants & Manches", "reservations": []}, {"ref": "nœuds 1", "qty": 0, "cat": "Accessoires", "reservations": []}, {"ref": "nœuds 2", "qty": 0, "cat": "Accessoires", "reservations": []}, {"ref": "manches bouffantes (SL003)", "qty": 0, "cat": "Gants & Manches", "reservations": ["2025-09-19", "2025-10-29"]}, {"ref": "manches robe 40 bouffantes", "qty": 0, "cat": "Gants & Manches", "reservations": ["2025-05-10", "2025-09-19", "2025-10-29"]}, {"ref": "boléro BOL-05", "qty": 1, "cat": "Boleros", "reservations": ["2025-05-30", "2025-05-31", "2025-11-08", "2025-11-16", "2025-11-21", "2025-12-19", "2026-01-10", "2026-01-25", "2026-03-26", "2026-04-17", "2026-06-06"]}, {"ref": "BOL 08", "qty": 0, "cat": "Boleros", "reservations": ["2025-11-29", "2025-12-27", "2026-03-20", "2026-04-04", "2026-04-09", "2026-04-10"]}, {"ref": "Boléro BOL-14", "qty": 0, "cat": "Boleros", "reservations": ["2025-12-13", "2025-12-20", "2025-12-27", "2026-01-09", "2026-01-10", "2026-01-17", "2026-03-28", "2026-04-18"]}, {"ref": "cerceau sima X4", "qty": 2, "cat": "Accessoires", "reservations": ["2025-01-30", "2025-04-29", "2025-05-01", "2025-05-09", "2025-05-10", "2025-09-20", "2026-05-08", "2026-05-09", "2026-05-10", "2026-08-01"]}, {"ref": "cerceau poirier X3 S M L", "qty": 0, "cat": "Accessoires", "reservations": ["2025-05-08", "2025-05-30", "2025-05-31", "2025-06-28", "2025-07-25", "2025-07-26", "2025-08-16", "2025-08-21", "2025-08-23", "2025-08-24", "2025-09-06", "2025-09-07", "2025-09-08", "2025-09-12", "2025-09-13", "2025-09-20", "2025-09-26", "2025-09-27", "2025-10-04", "2025-10-10", "2025-10-11", "2025-11-29", "2025-12-13", "2025-12-14", "2025-12-19", "2025-12-20", "2025-12-21", "2026-03-28", "2026-03-29", "2026-06-13", "2026-09-13"]}, {"ref": "bouts de silicone", "qty": 1, "cat": "Accessoires", "reservations": ["2025-04-29", "2025-05-01", "2025-07-17", "2025-11-29", "2025-11-30"]}, {"ref": "ceinture perles", "qty": 0, "cat": "Accessoires", "reservations": ["2025-07-04", "2025-09-20"]}, {"ref": "tapes- scotch", "qty": 0, "cat": "Accessoires", "reservations": ["2025-05-30", "2025-05-31", "2025-07-11", "2025-07-12"]}, {"ref": "bolero bateau perlé", "qty": 1, "cat": "Boleros", "reservations": ["2025-06-27", "2025-07-03", "2025-07-04"]}, {"ref": "surjupe  tulle kwelan", "qty": 0, "cat": "Boleros", "reservations": ["2025-07-17", "2025-08-02", "2025-09-12"]}, {"ref": "surjupe kobeisy", "qty": 0, "cat": "Boleros", "reservations": []}, {"ref": "surjupe satinée cl2124", "qty": 0, "cat": "Boleros", "reservations": []}, {"ref": "bolero 40 strass", "qty": 0, "cat": "Boleros", "reservations": ["2025-07-11", "2025-11-08", "2025-11-15", "2025-11-21", "2025-12-20", "2026-03-28", "2026-05-09", "2026-05-27", "2026-06-27"]}, {"ref": "bolero 40 dentelle", "qty": 0, "cat": "Boleros", "reservations": ["2026-03-29", "2026-05-08"]}, {"ref": "bolero 44", "qty": 0, "cat": "Boleros", "reservations": ["2025-07-11", "2025-08-29"]}, {"ref": "bolero 42", "qty": 0, "cat": "Boleros", "reservations": ["2025-12-20", "2026-05-07", "2026-05-09"]}, {"ref": "collier perles fin", "qty": 0, "cat": "Bijoux", "reservations": ["2026-10-24"]}, {"ref": "collier perles gros", "qty": 0, "cat": "Bijoux", "reservations": []}, {"ref": "boucles doreilles perles", "qty": 0, "cat": "Bijoux", "reservations": ["2025-05-23", "2026-04-03", "2026-05-09", "2026-10-24"]}, {"ref": "parure walima", "qty": 1, "cat": "Bijoux", "reservations": ["2025-06-21", "2025-06-28", "2025-07-01", "2025-07-03", "2025-07-04", "2025-07-10", "2025-07-12", "2025-07-17", "2025-07-25", "2025-08-17", "2025-08-21", "2025-10-10", "2025-10-18", "2026-03-29", "2026-04-10", "2026-04-17", "2026-04-18", "2026-06-13"]}];
+
+let items = JSON.parse(localStorage.getItem('lcs_items') || 'null') || INITIAL_DATA.map(d=>({...d, reservations:[...d.reservations]}));
+function save(){ localStorage.setItem('lcs_items', JSON.stringify(items)); }
+
+// ── UTILS ──────────────────────────────────────────────────────────────────────
+const CATS = ['Robes','Voiles','Coiffes','Broches','Gants & Manches','Boleros','Accessoires','Bijoux','Hijabs'];
+const CAT_ICONS = {Robes:'👗',Voiles:'🤍',Coiffes:'👑',Broches:'✨',
+  'Gants & Manches':'🧤',Boleros:'🧣',Accessoires:'🎀',Bijoux:'💎',Hijabs:'🌙'};
+function isReserved(item, date){ return item.reservations.includes(date); }
+function pad(n){ return String(n).padStart(2,'0'); }
+function today(){ const d=new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function formatDate(s){ if(!s) return ''; const [y,m,d]=s.split('-'); return `${d}/${m}/${y}`; }
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+document.getElementById('today-badge').textContent = formatDate(today());
+document.getElementById('check-date').value = today();
+
+// ── TABS ──────────────────────────────────────────────────────────────────────
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['dispo','catalogue','gestion'][i]===name));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  if(name==='catalogue') renderCatalogue();
+  if(name==='gestion'){ renderEditList(); renderResList(); }
+}
+
+// ── ACTIVE CATEGORY FILTER STATE ─────────────────────────────────────────────
+let dispoActiveCat = 'Tous';
+let catActiveCat = 'Tous';
+
+// ── TAB 1: DISPO ─────────────────────────────────────────────────────────────
+function checkDate(){
+  const date = document.getElementById('check-date').value;
+  if(!date) return;
+  dispoActiveCat = 'Tous';
+  buildDispoFilters(date);
+  renderDispoList();
+  document.getElementById('dispo-stats').style.display='block';
+}
+
+function buildDispoFilters(date){
+  const cats = ['Tous',...CATS.filter(c=>items.some(i=>i.cat===c))];
+  const bar = document.getElementById('dispo-filters');
+  bar.innerHTML = cats.map(c=>`<div class="filter-chip${c===dispoActiveCat?' active':''}" onclick="setDispoFilter('${c}')">${c==='Tous'?'Tous':CAT_ICONS[c]+' '+c}</div>`).join('');
+  updateDispoStats();
+}
+
+function setDispoFilter(cat){
+  dispoActiveCat = cat;
+  document.querySelectorAll('#dispo-filters .filter-chip').forEach(el=>{
+    el.classList.toggle('active', el.textContent.includes(cat)||(cat==='Tous'&&el.textContent==='Tous'));
+  });
+  renderDispoList();
+}
+
+function updateDispoStats(){
+  const date = document.getElementById('check-date').value;
+  if(!date) return;
+  const total = items.length;
+  const resa = items.filter(i=>isReserved(i,date)).length;
+  const dispo = total - resa;
+  document.getElementById('cnt-dispo').textContent = dispo;
+  document.getElementById('cnt-resa').textContent = resa;
+  document.getElementById('cnt-total').textContent = total;
+}
+
+function renderDispoList(){
+  const date = document.getElementById('check-date').value;
+  const showResa = document.getElementById('show-resa').checked;
+  if(!date) return;
+  
+  let filtered = items;
+  if(dispoActiveCat !== 'Tous') filtered = filtered.filter(i=>i.cat===dispoActiveCat);
+  if(!showResa) filtered = filtered.filter(i=>!isReserved(i,date));
+
+  updateDispoStats();
+  document.getElementById('dispo-subtitle').textContent = 
+    showResa ? `${filtered.length} article${filtered.length>1?'s':''}` : `${filtered.length} disponible${filtered.length>1?'s':''}`;
+  
+  const list = document.getElementById('dispo-list');
+  const empty = document.getElementById('dispo-empty');
+  if(!filtered.length){ list.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+
+  list.innerHTML = filtered.map(item=>{
+    const resa = isReserved(item,date);
+    const low = !resa && item.qty<=2 && item.qty>0;
+    const dotCls = resa?'dot-resa':low?'dot-low':'dot-dispo';
+    const badgeCls = resa?'badge-resa':low?'badge-low':'badge-dispo';
+    const badgeTxt = resa?'Réservé':low?'Stock faible':'Disponible';
+    return `<div class="item-card${resa?' unavailable':''}">
+      <div class="item-dot ${dotCls}"></div>
+      <div class="item-info">
+        <div class="item-ref">${item.ref}</div>
+        <div class="item-cat">${CAT_ICONS[item.cat]||''} ${item.cat}</div>
+      </div>
+      <div class="item-status">
+        <span class="badge ${badgeCls}">${badgeTxt}</span>
+        <div class="item-qty">${item.qty} en boutique</div>
+        ${!resa?`<button class="btn-resa" onclick="openModal('${item.ref.replace(/'/g,"\\'")}','${date}')">+ Réserver</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── TAB 2: CATALOGUE ─────────────────────────────────────────────────────────
+function renderCatalogue(){
+  const q = document.getElementById('search-input').value.toLowerCase().trim();
+  let filtered = items.filter(i=>!q||i.ref.toLowerCase().includes(q)||i.cat.toLowerCase().includes(q));
+  if(catActiveCat!=='Tous') filtered=filtered.filter(i=>i.cat===catActiveCat);
+
+  // Build category filter chips (first render)
+  const bar = document.getElementById('cat-filters');
+  if(!bar.children.length || !q){
+    const cats = ['Tous',...CATS.filter(c=>items.some(i=>i.cat===c))];
+    bar.innerHTML = cats.map(c=>`<div class="filter-chip${c===catActiveCat?' active':''}" onclick="setCatFilter('${c}')">${c==='Tous'?'Tous':CAT_ICONS[c]+' '+c}</div>`).join('');
+  }
+
+  const list = document.getElementById('catalogue-list');
+  if(!filtered.length){ list.innerHTML='<div class="empty"><div class="icon">🔍</div><p>Aucun résultat.</p></div>'; return; }
+  
+  const bycat = {};
+  filtered.forEach(i=>{ (bycat[i.cat]||(bycat[i.cat]=[])).push(i); });
+  list.innerHTML = Object.entries(bycat).map(([cat,citems])=>`
+    <div class="cat-group">
+      <div class="cat-title">${CAT_ICONS[cat]||''} ${cat} <span style="font-weight:300">(${citems.length})</span></div>
+      ${citems.map(item=>`<div class="item-card">
+        <div class="item-dot ${item.qty>2?'dot-dispo':item.qty>0?'dot-low':'dot-resa'}"></div>
+        <div class="item-info">
+          <div class="item-ref">${item.ref}</div>
+          <div class="item-cat">${item.reservations.length} réservation${item.reservations.length>1?'s':''}</div>
+        </div>
+        <div class="item-status">
+          <span class="badge ${item.qty>2?'badge-dispo':item.qty>0?'badge-low':'badge-resa'}">${item.qty} dispo</span>
+          <div style="margin-top:4px;display:flex;gap:4px;justify-content:flex-end">
+            <button class="btn-resa" onclick="quickEdit('${item.ref.replace(/'/g,"\\'")}')">✏️</button>
+          </div>
+        </div>
+      </div>`).join('')}
+    </div>`).join('');
+}
+function setCatFilter(cat){
+  catActiveCat=cat;
+  document.querySelectorAll('#cat-filters .filter-chip').forEach(el=>{
+    el.classList.toggle('active',el.textContent.includes(cat)||(cat==='Tous'&&el.textContent==='Tous'));
+  });
+  renderCatalogue();
+}
+function quickEdit(ref){
+  switchTab('gestion');
+  document.getElementById('edit-search').value=ref;
+  renderEditList();
+  document.getElementById('edit-search').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ── TAB 3: GESTION ───────────────────────────────────────────────────────────
+function addItem(){
+  const ref = document.getElementById('g-ref').value.trim();
+  const cat = document.getElementById('g-cat').value;
+  const qty = parseInt(document.getElementById('g-qty').value)||0;
+  if(!ref){ showToast('Veuillez saisir une référence.'); return; }
+  if(items.find(i=>i.ref.toLowerCase()===ref.toLowerCase())){ showToast('Cette référence existe déjà.'); return; }
+  items.push({ref,cat,qty,reservations:[]});
+  save();
+  document.getElementById('g-ref').value='';
+  document.getElementById('g-qty').value='1';
+  showToast('✓ Article ajouté : '+ref);
+}
+
+function renderEditList(){
+  const q = document.getElementById('edit-search').value.toLowerCase().trim();
+  const filtered = !q ? [] : items.filter(i=>i.ref.toLowerCase().includes(q)).slice(0,8);
+  document.getElementById('edit-list').innerHTML = filtered.map(item=>`
+    <div class="item-card" style="margin-bottom:6px">
+      <div class="item-info"><div class="item-ref">${item.ref}</div><div class="item-cat">${item.cat}</div></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="btn-resa" style="width:28px;height:28px;font-size:16px" onclick="adjustQty('${item.ref.replace(/'/g,"\\'")}', -1)">−</button>
+        <span style="min-width:24px;text-align:center;font-weight:500">${item.qty}</span>
+        <button class="btn-resa" style="width:28px;height:28px;font-size:16px" onclick="adjustQty('${item.ref.replace(/'/g,"\\'")}', 1)">+</button>
+        <button class="btn-resa" style="color:var(--red)" onclick="deleteItem('${item.ref.replace(/'/g,"\\'")}')">🗑</button>
+      </div>
+    </div>`).join('');
+}
+function adjustQty(ref, delta){
+  const item=items.find(i=>i.ref===ref);
+  if(!item) return;
+  item.qty=Math.max(0,item.qty+delta);
+  save(); renderEditList(); showToast('Quantité mise à jour : '+item.qty);
+}
+function deleteItem(ref){
+  if(!confirm('Supprimer "'+ref+'" ?')) return;
+  items=items.filter(i=>i.ref!==ref);
+  save(); renderEditList(); renderCatalogue(); showToast('Article supprimé.');
+}
+
+function renderResList(){
+  const q = document.getElementById('res-search').value.toLowerCase().trim();
+  const filtered = !q ? [] : items.filter(i=>i.ref.toLowerCase().includes(q)).slice(0,6);
+  document.getElementById('res-list').innerHTML = filtered.map(i=>`
+    <div class="filter-chip" style="margin-bottom:4px" onclick="selectResItem('${i.ref.replace(/'/g,"\\'")}')">
+      ${i.ref} <span style="color:var(--text-muted)">(${i.qty} dispo)</span>
+    </div>`).join('');
+}
+let selectedResItem = null;
+function selectResItem(ref){
+  selectedResItem=ref;
+  document.getElementById('res-search').value=ref;
+  document.getElementById('res-list').innerHTML='';
+  showToast('Article sélectionné : '+ref);
+}
+function addReservation(){
+  const ref = selectedResItem||document.getElementById('res-search').value.trim();
+  const date = document.getElementById('res-date').value;
+  if(!ref||!date){ showToast('Référence et date obligatoires.'); return; }
+  const item=items.find(i=>i.ref.toLowerCase()===ref.toLowerCase());
+  if(!item){ showToast('Article introuvable : '+ref); return; }
+  if(item.reservations.includes(date)){ showToast('Déjà réservé pour cette date.'); return; }
+  item.reservations.push(date);
+  save();
+  selectedResItem=null;
+  document.getElementById('res-search').value='';
+  document.getElementById('res-date').value='';
+  showToast('✓ Réservation ajoutée : '+ref+' — '+formatDate(date));
+}
+
+// ── MODAL QUICK RESA ──────────────────────────────────────────────────────────
+let modalRef = null;
+function openModal(ref, date){
+  modalRef=ref;
+  document.getElementById('modal-ref').textContent=ref;
+  document.getElementById('modal-date').value=date;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('open'); modalRef=null; }
+function confirmModal(){
+  const date=document.getElementById('modal-date').value;
+  if(!date||!modalRef){ closeModal(); return; }
+  const item=items.find(i=>i.ref===modalRef);
+  if(item && !item.reservations.includes(date)){
+    item.reservations.push(date); save();
+    showToast('✓ Réservé : '+modalRef+' — '+formatDate(date));
+    renderDispoList();
+  }
+  closeModal();
+}
+
+// ── INITIAL RENDER ──────────────────────────────────────────────────────────────
+checkDate();
+</script>
+</body>
+</html>
